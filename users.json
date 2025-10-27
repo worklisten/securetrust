@@ -1,0 +1,165 @@
+[
+  {
+    "id": 1,
+    "username": "secureadmin",
+    "passwordHash": "$2b$10$GxSZ2yCYO9NPd.1bqbLjqeBAkO1eEmHZruRCMh/rTIHKfKVLrfjU2",
+    "fullname": "Administrator",
+    "email": "admin@securetrustbank.com",
+    "isAdmin": true
+  },
+  {
+    "id": 2,
+    "username": "Joanne",
+    "passwordHash": "$2b$10$YJ3JZ6qj6fGk2lYxS1mCHevY3n1g8p0bVf9kqz1Q/1yqG5w0ZbT6a",
+    "fullname": "Joanne Foster",
+    "email": "granny******@gmail.com",
+    "phone": "+1 705 9** ****",
+    "accountType": "savings",
+    "isActive": true,
+    "isAdmin": false,
+    "balance": 700000000,
+    "accountNumbers": {
+      "primary": "5519720009",
+      "savings": "1214456270",
+      "usd": "1865908790"
+    },
+    "profileImage": "assets/images/users/joanne.jpg",
+    "codes": {
+      "nrc": "",
+      "swift": "",
+      "imf": ""
+    },
+    "registrationDate": "2025-10-14T20:00:17.802Z",
+    "lastLogin": null,
+    "ipAddress": "43.32.55.224",
+    "transactionCount": 3,
+    "totalTransactionAmount": 700000000,
+    "transactions": [
+      {
+        "type": "credit",
+        "amount": 900000000,
+        "description": "Greenfield Beneficiary/Next of Kin Compensation Deposit (Chime Bank)",
+        "date": "2025-02-04T11:30:00.000Z"
+      },
+      {
+        "type": "credit",
+        "amount": 400000000,
+        "description": "Refund deposit from Chime Bank",
+        "date": "2025-04-01T11:30:00.000Z"
+      },
+      {
+        "type": "debit",
+        "amount": 600000000,
+        "description": "Treasury withdrawal",
+        "date": "2025-09-12T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "username": "ChrisSkippy",
+    "passwordHash": "$2b$10$YJ3JZ6qj6fGk2lYxS1mCHevY3n1g8p0bVf9kqz1Q/1yqG5w0ZbT6a",
+    "fullname": "Chris Destefano",
+    "email": "chrisdestefa*****@gmail.com",
+    "phone": "+1-234-349-1909",
+    "accountType": "business-savings",
+    "isActive": true,
+    "isAdmin": false,
+    "balance": 50000000,
+    "accountNumbers": {
+      "primary": "3355250336",
+      "savings": "2598740251",
+      "usd": "7592057982"
+    },
+    "profileImage": "assets/images/users/chris.png",
+    "codes": {
+      "nrc": "",
+      "swift": "",
+      "imf": ""
+    },
+    "registrationDate": "2025-10-14T20:00:17.802Z",
+    "lastLogin": null,
+    "ipAddress": "191.44.98.80",
+    "transactionCount": 1,
+    "totalTransactionAmount": 50000000,
+    "transactions": [
+      {
+        "type": "credit",
+        "amount": 50000000,
+        "description": "Transfer from Coutts Bank",
+        "date": "2025-09-10T13:30:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "username": "Allison",
+    "passwordHash": "$2b$10$YJ3JZ6qj6fGk2lYxS1mCHevY3n1g8p0bVf9kqz1Q/1yqG5w0ZbT6a",
+    "fullname": "Allison Destefano",
+    "email": "",
+    "phone": "",
+    "accountType": "checking",
+    "isActive": true,
+    "isAdmin": false,
+    "balance": 20000000,
+    "accountNumbers": {
+      "primary": "3181224621",
+      "savings": "9496772313",
+      "usd": "4050622907"
+    },
+    "profileImage": "assets/images/users/allison.png",
+    "codes": {
+      "nrc": "",
+      "swift": "",
+      "imf": ""
+    },
+    "registrationDate": "2025-10-14T20:00:17.802Z",
+    "lastLogin": null,
+    "ipAddress": "194.140.233.68",
+    "transactionCount": 1,
+    "totalTransactionAmount": 20000000,
+    "transactions": [
+      {
+        "type": "credit",
+        "amount": 20000000,
+        "description": "Transfer from Coutts Bank",
+        "date": "2025-09-10T13:30:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "username": "Dan",
+    "passwordHash": "$2b$10$YJ3JZ6qj6fGk2lYxS1mCHevY3n1g8p0bVf9kqz1Q/1yqG5w0ZbT6a",
+    "fullname": "Dan Cohen",
+    "email": "danworld401@gmail.com",
+    "phone": "+1 *** *** ****",
+    "accountType": "savings",
+    "isActive": true,
+    "isAdmin": false,
+    "balance": 900000000000,
+    "accountNumbers": {
+      "primary": "551972892",
+      "savings": "12144568374",
+      "usd": "1865908936"
+    },
+    "codes": {
+      "nrc": "",
+      "swift": "",
+      "imf": ""
+    },
+    "registrationDate": "2025-10-14T20:00:17.802Z",
+    "lastLogin": null,
+    "ipAddress": "43.32.55.224",
+    "transactionCount": 1,
+    "totalTransactionAmount": 900000000000,
+    "transactions": [
+      {
+        "type": "credit",
+        "amount": 900000000000,
+        "description": "Greenfield Beneficiary / Next of Kin Compensation Deposit (Chime Bank)",
+        "date": "2025-02-04T11:30:00.000Z"
+      }
+    ]
+  }
+]

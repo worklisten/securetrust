@@ -1,0 +1,22 @@
+.upload-btn, #change-profile-btn {
+    background-color: #00A3FF;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 163, 255, 0.2);
+}
+
+.upload-btn:hover, #change-profile-btn:hover {
+    background-color: #0093E9;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 163, 255, 0.3);
+}

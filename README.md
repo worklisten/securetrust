@@ -1,74 +1,35 @@
-# SecureTrust Digital Banking Platform
+# SecureTrustBank Auth Server
 
-A modern digital banking platform built with security and user experience in mind.
+This is a minimal Node/Express auth server for local development. It provides /register and /login endpoints and stores users in a local JSON file (`users.json`).
 
-## Features
+Important: This is for development/demo only. Do NOT run this in production without proper security hardening.
 
-- User Authentication & Authorization
-- Secure Dashboard for Users and Admins
-- Transaction Management
-- Account Management
-- Real-time Balance Updates
-- Profile Management
-- Secure File Upload
+Prerequisites
+- Node 18+ (or compatible)
 
-## Setup
+Install
 
-1. Install dependencies:
-```bash
+```
+cd server
 npm install
 ```
 
-2. Start development server:
-```bash
-npm run dev
-```
+Run
 
-3. Build for production:
-```bash
-npm run build
 ```
-
-4. Start production server:
-```bash
 npm start
 ```
 
-## Project Structure
+By default the server runs on port 4000. It seeds a default admin user `secureadmin` with password `admin00100123`.
+
+Example login (curl):
 
 ```
-securetrustbank/
-├── assets/
-│   └── images/         # Image assets
-├── config/             # Configuration files
-├── scripts/            # Utility scripts
-├── server/            # Server-side code
-├── src/               # Source code
-├── styles.css         # Global styles
-└── index.html         # Entry point
+curl -X POST http://localhost:4000/login -H "Content-Type: application/json" -d '{"username":"secureadmin","password":"admin00100123"}'
 ```
 
-## Environment Variables
+Example register (curl):
 
-Create a `.env` file in the root directory:
-
-```env
-PORT=3000
-NODE_ENV=production
 ```
-
-## Cloud Deployment
-
-This application is optimized for cloud deployment platforms. To deploy:
-
-1. Push to your cloud provider
-2. Set environment variables
-3. Run build command
-4. Start the application
-
-## Security Notes
-
-- All user data is stored securely
-- Passwords are hashed
-- Session management is implemented
-- File upload validation is in place
+curl -X POST http://localhost:4000/register -H "Content-Type: application/json" -d '{"username":"alice","password":"s3cret"}'
+```
