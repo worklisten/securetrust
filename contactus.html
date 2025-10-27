@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - SecureTrust Digital Online Bank</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--bg-start, #061C3F) 0%, var(--bg-end, #020814) 100%);
+            color: var(--text-color, #ffffff);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        @media (max-width: 480px) {
+            .header-content {
+                padding: 0 12px;
+                gap: 8px;
+            }
+            .logo { height: 32px; }
+            .home-btn { padding: 8px 12px; font-size: 14px; }
+        }
+        
+        .logo {
+            height: 40px;
+        }
+
+        .home-btn {
+            background: linear-gradient(135deg, #062443 0%, #031025 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .home-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 168, 80, 0.4);
+        }
+        
+        .contact-container {
+            display: flex;
+            flex-direction: column;
+            background: var(--card-bg, #061224);
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+            margin-top: 30px;
+        }
+        
+        .contact-header {
+            background: linear-gradient(135deg, var(--brand-blue, #009CFF) 0%, var(--brand-blue-strong, #00B4FF) 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .contact-header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .contact-header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .contact-content {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        
+        .contact-options {
+            flex: 1;
+            min-width: 300px;
+            padding: 30px;
+        }
+        
+        .contact-option {
+            display: flex;
+            align-items: center;
+            padding: 18px 0;
+            border-bottom: 1px solid #e0e0e0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-option:hover {
+            background-color: #f9f9f9;
+            padding-left: 10px;
+        }
+        
+        .contact-option:last-child {
+            border-bottom: none;
+        }
+        
+        .option-icon {
+            width: 50px;
+            height: 50px;
+            background-color: #e8f5e9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            color: #4CAF50;
+            font-size: 20px;
+        }
+        
+        .option-text h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+            color: #2e7d32;
+            font-weight: 600;
+        }
+        
+        .option-text p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .option-text a {
+            color: #4CAF50;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .option-text a:hover {
+            text-decoration: underline;
+        }
+        
+        .contact-form-container {
+            flex: 1;
+            min-width: 300px;
+            padding: 30px;
+            background-color: #f9f9f9;
+        }
+        
+        .form-header {
+            margin-bottom: 25px;
+            color: #2e7d32;
+        }
+        
+        .form-header h2 {
+            font-size: 24px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #4CAF50;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+        }
+        
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+        
+        .submit-btn:hover {
+            background-color: #388E3C;
+        }
+
+        .sign-in-section {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .sign-in-btn {
+            background: linear-gradient(135deg, #00A850 0%, #007C3E 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sign-in-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 168, 80, 0.4);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .modal h2 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+        
+        .close-btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .contact-content {
+                flex-direction: column;
+            }
+            
+            .contact-options, .contact-form-container {
+                width: 100%;
+            }
+            
+            .contact-header h1 {
+                font-size: 28px;
+            }
+            
+            .contact-option {
+                padding: 15px 0;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .contact-options, .contact-form-container {
+                padding: 20px;
+            }
+            
+            .option-icon {
+                width: 40px;
+                height: 40px;
+                margin-right: 15px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header" role="banner">
+        <div class="site-header-inner">
+            <a href="index.html" class="site-logo" aria-label="SecureTrust home">
+                <img src="st.png" alt="SecureTrust Digital Online Bank Logo" />
+            </a>
+            <div class="site-actions">
+                <a href="index.html" class="home-btn" aria-label="Home">
+                    <i class="fas fa-home" aria-hidden="true"></i>
+                    <span class="sr-only">Home</span>
+                </a>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container" style="padding-top:84px;">
+        <div class="contact-container">
+            <div class="contact-header">
+                <h1>Contact Us</h1>
+                <p>We're here to help. Choose how you'd like to connect with us.</p>
+            </div>
+            
+            <div class="contact-content">
+                <div class="contact-options">
+                    <div class="contact-option" onclick="showModal('appointment')">
+                        <div class="option-icon">📅</div>
+                        <div class="option-text">
+                            <h3>Meet with us</h3>
+                            <p>Book an Appointment</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-option" onclick="showModal('financing')">
+                        <div class="option-icon">🏠</div>
+                        <div class="option-text">
+                            <h3>Home Financing Support</h3>
+                            <p>Get in touch</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-option" onclick="showModal('call')">
+                        <div class="option-icon">📞</div>
+                        <div class="option-text">
+                            <h3>Email Us</h3>
+                            <p>Speak with a representative: <a href="/cdn-cgi/l/email-protection#47343237372835330733232526292c6924282a"><span class="__cf_email__" data-cfemail="23505653534c515763574741424d480d404c4e">[email&#160;protected]</span></a></p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-option" onclick="showModal('feedback')">
+                        <div class="option-icon">💬</div>
+                        <div class="option-text">
+                            <h3>Give Feedback</h3>
+                            <p>Share your experience</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-option" onclick="showModal('app')">
+                        <div class="option-icon">📱</div>
+                        <div class="option-text">
+                            <h3>App Performance</h3>
+                            <p>Manage Your Online Experience</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form-container">
+                    <div class="form-header">
+                        <h2>Send us a Message</h2>
+                        <p>Fill out the form below or email us directly at <a href="mailto:securetrustbank@msgsfeed.com" style="color: #00A3FF; text-decoration: none;">securetrustbank@msgsfeed.com</a></p>
+                    </div>
+                    
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <select id="subject" name="subject">
+                                <option value="general">General Inquiry</option>
+                                <option value="support">Technical Support</option>
+                                <option value="billing">Billing Question</option>
+                                <option value="feedback">Feedback</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+
+                    <div class="sign-in-section">
+                        <p>Already have an account?</p>
+                        <a href="index.html" class="sign-in-btn">
+                            <i class="fas fa-sign-in-alt"></i> Sign In
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal for contact options -->
+    <div class="modal" id="contactModal">
+        <div class="modal-content">
+            <h2 id="modalTitle">Modal Title</h2>
+            <p id="modalMessage">Modal message will appear here.</p>
+            <button class="close-btn" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+    
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+    <script>
+        /*
+         * Contact form submission handler
+         * Behavior:
+         *  - If FORM_ENDPOINT is configured (e.g. a Formspree endpoint), the form will be POSTed to that endpoint.
+         *  - If FORM_ENDPOINT is empty, the script will open the user's email client using mailto: addressed to RECIPIENT_EMAIL.
+         * Configure:
+         *  - To use Formspree: create a form endpoint at https://formspree.io and set FORM_ENDPOINT to the URL they give you.
+         *  - To use EmailJS or another client-side service, replace the submit handler with their SDK calls.
+         */
+
+        // Configure these values for your deployment
+        const FORM_ENDPOINT = ''; // e.g. 'https://formspree.io/f/your-id' leave empty to use mailto fallback
+        const RECIPIENT_EMAIL = 'securetrustbank@msgsfeed.com'; // Official support email
+
+        // Utility: open modal with message
+        function showModalMessage(title, message) {
+            const modal = document.getElementById('contactModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalMessage = document.getElementById('modalMessage');
+            modalTitle.textContent = title;
+            modalMessage.textContent = message;
+            modal.style.display = 'flex';
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('contactModal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside of it
+        window.addEventListener('click', function(e) {
+            const modal = document.getElementById('contactModal');
+            if (e.target === modal) closeModal();
+        });
+
+        // Keep the existing showModal(type) semantics for the contact options
+        function showModal(type, customMessage = null) {
+            switch(type) {
+                case 'appointment':
+                    showModalMessage('Book an Appointment', 'Our scheduling system will open in a new window. Please select your preferred date and time.');
+                    break;
+                case 'financing':
+                    showModalMessage('Home Financing Support', 'Our mortgage specialists are available to discuss your home financing needs. Please call 1-800-123-4567 or visit your local branch.');
+                    break;
+                case 'call':
+                    showModalMessage('Email Us', `You can reach us at ${RECIPIENT_EMAIL} for any inquiries. Our customer service representatives will respond within 24 hours.`);
+                    break;
+                case 'feedback':
+                    showModalMessage('Give Feedback', 'We value your feedback. Please take a moment to complete our short survey about your experience.');
+                    break;
+                case 'app':
+                    showModalMessage('App Performance', 'Manage your online experience through our mobile app settings. Download our app from the App Store or Google Play.');
+                    break;
+                case 'form':
+                    showModalMessage('Message Sent', customMessage || 'Your message has been sent.');
+                    break;
+                default:
+                    showModalMessage('Info', customMessage || 'Information');
+            }
+        }
+
+        // Form submit handler
+        document.getElementById('contactForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const form = e.target;
+            const formData = new FormData(form);
+            const name = formData.get('name') || 'Friend';
+            const senderEmail = formData.get('email') || '';
+
+            // If a server endpoint is configured, POST the form there.
+            if (FORM_ENDPOINT) {
+                try {
+                    const res = await fetch(FORM_ENDPOINT, {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    });
+
+                    if (res.ok) {
+                        showModal('form', `Thank you, ${name}! Your message has been sent. We'll contact you at ${senderEmail} soon.`);
+                        form.reset();
+                    } else {
+                        // Try to parse response for error details
+                        let text = await res.text();
+                        console.error('Form submission failed', res.status, text);
+                        showModalMessage('Submission Failed', 'There was a problem sending your message. Please try again or use the email link.');
+                    }
+                } catch (err) {
+                    console.error('Form submission error', err);
+                    showModalMessage('Submission Error', 'Unable to send message from this page. Your email client will open so you can send a copy.');
+                    // fallback to mailto
+                    openMailClientWithData(formData);
+                }
+
+                return;
+            }
+
+            // If no endpoint is configured, fallback to opening the user's email client
+            openMailClientWithData(formData);
+        });
+
+        // Build a mailto: URL and open user's email client
+        function openMailClientWithData(formData) {
+            const name = formData.get('name') || '';
+            const email = formData.get('email') || '';
+            const subject = formData.get('subject') || 'Contact Form Submission';
+            const message = formData.get('message') || '';
+
+            const mailSubject = encodeURIComponent(`${subject} — ${name}`);
+            const mailBody = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+
+            // Use the RECIPIENT_EMAIL configured above
+            const mailto = `mailto:${RECIPIENT_EMAIL}?subject=${mailSubject}&body=${mailBody}`;
+            // open mail client (this will prompt the user's default mail app)
+            window.location.href = mailto;
+        }
+    </script>
+</body>
+</html>

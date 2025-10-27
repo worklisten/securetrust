@@ -1,0 +1,3451 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Accessibility helper: visually hidden but available to screen readers */
+.visually-hidden { position: absolute !important; height: 1px; width: 1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px); white-space: nowrap; border: 0; padding: 0; margin: -1px; }
+
+:root {
+    /* Neon-blue & white theme (responsive tokens) */
+    --brand-blue-rgb: 0,156,255; /* brighter vivid blue */
+    --brand-blue: rgb(var(--brand-blue-rgb));
+    --brand-blue-strong-rgb: 0,180,255;
+    --brand-blue-strong: rgb(var(--brand-blue-strong-rgb));
+    /* (removed accidental nested .btn-primary rules) */
+    --primary-middle: rgb(var(--primary-middle-rgb));
+    --primary-end: rgb(var(--primary-end-rgb));
+
+    /* glow & shadows tuned for neon (softer) */
+    --glow-strong: rgba(var(--brand-blue-rgb), 0.18);
+    --glow-medium: rgba(var(--brand-blue-rgb), 0.10);
+    --glow-soft: rgba(var(--brand-blue-rgb), 0.04);
+    --primary-shadow: rgba(var(--brand-blue-rgb), 0.08);
+    --primary-shadow-strong: rgba(var(--brand-blue-rgb), 0.14);
+
+    /* semantic helpers */
+    --light-surface: rgba(var(--white-rgb), 0.06);
+    --surface-strong: rgba(var(--white-rgb), 0.08);
+    --border-color: rgba(var(--white-rgb), 0.18);
+    --placeholder: rgba(var(--white-rgb), 0.84);
+    /* Input surface color for username/password fields - use rgba for alpha control */
+    --input-surface: rgba(0,26,51,0.98);
+    --input-placeholder: #4DB6AC; /* Turkish Blue placeholder color */
+    --muted-gray: rgba(200,220,235,0.7);
+
+    /* background */
+    /* site background updated to brand blue per user request (#2f52a4) */
+    --bg-start-rgb: 47,82,164; /* #2f52a4 */
+    --bg-end-rgb: 47,82,164; /* #2f52a4 */
+    --bg-start: rgb(var(--bg-start-rgb));
+    --bg-end: rgb(var(--bg-end-rgb));
+
+    /* responsive spacing and scale tokens */
+    --space-xs: 6px;
+    --space-sm: 12px;
+    --space-md: 18px;
+    --space-lg: 28px;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+
+    /* typography scale (base font-size controlled on html for responsiveness) */
+    --text-color: rgba(255,255,255,0.98); /* pure white for max contrast */
+    --text-muted: rgba(200,215,230,0.72);
+
+    /* convenience opacity helpers */
+    --blue-20: rgba(var(--brand-blue-rgb), 0.20);
+    --blue-40: rgba(var(--brand-blue-rgb), 0.40);
+    --white-30: rgba(var(--white-rgb), 0.30);
+    --dashboard-accent-rgb: 31,182,255; /* #1FB6FF - bright cyan accent */
+    --dashboard-accent: rgb(var(--dashboard-accent-rgb));
+    /* Neon accent: lighter tone for input surfaces and buttons (soft teal) */
+    /* Option A - Soft Teal: rgb(140,230,214) (#8CE6D6) applied by default */
+    /* User-requested lighter neon shade */
+    /* Restore mid-teal neon for better contrast (readable on buttons) */
+    --neon-accent-rgb: 86,192,180; /* mid-teal */
+    --neon-accent: rgb(var(--neon-accent-rgb));
+    --neon-accent-dark-rgb: 66,162,150; /* slightly darker teal for hover/active */
+    --neon-accent-dark: rgb(var(--neon-accent-dark-rgb));
+
+    /* Solid dark card background (used for modal/card surfaces) */
+    --card-bg-rgb: 6,18,36; /* deep navy */
+    --card-bg: rgb(var(--card-bg-rgb));
+    --neon-btn-text: #ffffff;
+    /* landing buttons - permanent light neon blue */
+    --landing-btn-rgb: 115,232,255; /* soft neon light blue */
+    --landing-btn-bg: rgb(var(--landing-btn-rgb));
+    --landing-btn-hover-rgb: 31,182,255; /* hover -> dashboard accent */
+    --landing-btn-hover: rgb(var(--landing-btn-hover-rgb));
+    /* admin dashboard theme */
+    --admin-accent-rgb: 0,180,140; /* teal/emerald for admin panels */
+    --admin-accent: rgb(var(--admin-accent-rgb));
+    --admin-bg-rgb: 6,24,40; /* slightly lighter dark panel */
+    --admin-bg: rgb(var(--admin-bg-rgb));
+    --admin-text: rgba(255,255,255,0.98);
+    /* Get Started button gradient token - default (bright cyan -> deep blue) */
+    --gs-stop-1: rgba(115,232,255,1);
+    --gs-stop-2: rgba(31,182,255,1);
+    --gs-stop-3: rgba(0,156,255,1);
+    --gs-text-color: #021024; /* dark text by default */
+    --gs-focus-glow: rgba(31,182,255,0.16);
+    /* Neon green CTA token (new) */
+    --neon-green-rgb: 22,163,74; /* #16A34A - vivid neon green */
+    --neon-green: rgb(var(--neon-green-rgb));
+    --neon-green-strong-rgb: 14,120,56; /* darker green for hover/active */
+    --neon-green-strong: rgb(var(--neon-green-strong-rgb));
+}
+/* persistent border color token (configurable) */
+:root {
+    --persistent-border-rgb: 86,192,180; /* default to neon-accent-rgb */
+}
+
+/* Status palette A (vivid neon) */
+:root {
+    --status-active-rgb: 0,255,136; /* #00FF88 */
+    --status-inactive-rgb: 159,179,200; /* #9FB3C8 */
+    --status-suspended-rgb: 204,51,51; /* #CC3333 - darker red for improved contrast */
+}
+
+body {
+    background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 80%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: var(--text-color);
+}
+
+.container {
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+}
+
+/* Page main helper: consistent max-width and internal padding for page content */
+.page-main {
+    width: 100%;
+    max-width: 1100px; /* desktop content width */
+    margin: 0 auto;
+    padding: 28px; /* comfortable page padding */
+}
+
+/* Responsive & Neon theme adjustments */
+html { font-size: 16px; }
+
+@media (max-width: 1200px) {
+    html { font-size: 15px; }
+}
+@media (max-width: 900px) {
+    html { font-size: 14px; }
+}
+@media (max-width: 600px) {
+    html { font-size: 13px; }
+    .container { padding: 12px; }
+}
+
+/* Slightly larger max width on wider screens for a more open layout */
+@media (min-width: 901px) {
+    .container { max-width: 520px; }
+}
+
+/* Neon glass card surface used by screens */
+.screen {
+    /* solid card surface (no transparency) */
+    background-color: var(--bg-start);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255,255,255,0.04);
+    box-shadow: 0 10px 36px rgba(0,0,0,0.35), 0 0 22px rgba(var(--brand-blue-rgb),0.06);
+    backdrop-filter: blur(6px) saturate(120%);
+    color: var(--text-color);
+    position: relative;
+}
+
+/* subtle dark overlay to ensure contrast on light elements inside screens */
+.screen::before{
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.30));
+    pointer-events: none;
+}
+
+/* Stronger neon header and element glows */
+.landing-header, .login-header, .register-header, .dashboard-header {
+    /* Use a solid surface for headers to avoid translucency inside the dashboard */
+    background: var(--bg-start);
+    box-shadow: 0 5px 20px var(--glow-medium), inset 0 -1px 0 rgba(var(--white-rgb),0.02);
+}
+
+/* Central site header (loaded via header-fragment.html) */
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2200;
+    background: linear-gradient(90deg, rgba(var(--brand-blue-rgb),0.98), rgba(var(--brand-blue-strong-rgb),0.98));
+    box-shadow: 0 6px 30px rgba(0,0,0,0.36);
+}
+.site-header-inner { max-width: 1200px; margin: 0 auto; padding: 12px 20px; display:flex; align-items:center; justify-content:space-between; }
+.site-logo img { height:40px; display:block; }
+.site-actions { display:flex; gap:12px; align-items:center; }
+.has-site-header .page-main, .has-site-header .container { padding-top: 78px; }
+
+/* Dashboard logo sizing */
+.dashboard-header .st-logo { width: 56px; height:56px; display:flex; align-items:center; justify-content:center; }
+.dashboard-header .st-logo img { width:48px; height:48px; object-fit:contain; border-radius:8px; }
+
+/* Debug UI styles */
+.debug-panel {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+    background: rgba(0, 0, 0, 0.95);
+    color: #00ff00;
+    padding: 15px;
+    border-radius: 8px;
+    font-family: monospace;
+    z-index: 9999;
+    max-height: 300px;
+    overflow-y: auto;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.2);
+    border: 1px solid rgba(0, 255, 0, 0.3);
+}
+
+.debug-panel.hidden {
+    display: none;
+}
+
+.debug-entry {
+    margin: 4px 0;
+    padding: 4px;
+    border-radius: 4px;
+}
+
+.debug-entry.success {
+    color: #00ff00;
+}
+
+.debug-entry.error {
+    color: #ff4444;
+}
+
+.debug-entry.info {
+    color: #00ffff;
+}
+
+.debug-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    color: #00ff00;
+    border: 1px solid #00ff00;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    z-index: 10000;
+    font-family: monospace;
+}
+
+.debug-toggle:hover {
+    background: rgba(0, 255, 0, 0.2);
+}
+
+/* Profile image debugging */
+.profile-image-debug {
+    border: 2px dashed;
+    transition: border-color 0.3s;
+}
+
+.profile-image-debug[data-status="loading"] {
+    border-color: #ffff00;
+}
+
+.profile-image-debug[data-status="success"] {
+    border-color: #00ff00;
+}
+
+.profile-image-debug[data-status="error"] {
+    border-color: #ff0000;
+}
+
+/* Dashboard action buttons contrast - solid accent for high visibility */
+.dashboard-action {
+    background: var(--dashboard-accent); /* solid accent color */
+    color: #ffffff; /* white text for high contrast on bright blue */
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 14px 18px; /* slightly larger tap target */
+    border-radius: 10px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    cursor:pointer;
+    transition:transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    font-weight:600;
+    font-size:1.02rem;
+}
+.dashboard-action:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.04);
+    box-shadow: 0 14px 34px rgba(var(--brand-blue-rgb),0.12);
+}
+
+/* Slightly smaller elevation when pressed */
+.dashboard-action:active {
+    transform: translateY(0);
+    box-shadow: 0 6px 16px rgba(var(--brand-blue-rgb),0.10);
+}
+
+/* Strong visible focus ring for keyboard users */
+.dashboard-action:focus {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(var(--brand-blue-rgb),0.18), 0 14px 34px rgba(var(--brand-blue-rgb),0.12);
+}
+
+/* Ensure dashboard action icons are visible */
+.dashboard-action i { color: #ffffff; }
+
+/* Buttons tuned for neon style */
+.btn-primary {
+    /* Clear neon primary button */
+    background: var(--neon-accent);
+    color: #ffffff;
+    box-shadow: 0 8px 30px rgba(var(--neon-accent-rgb),0.14), 0 0 12px rgba(var(--neon-accent-rgb),0.06) inset;
+    border: 1px solid rgba(255,255,255,0.04);
+}
+.btn-primary:hover {
+    background: var(--neon-accent-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(var(--neon-accent-dark-rgb),0.16);
+}
+
+.btn-secondary {
+    border: 1px solid rgba(var(--brand-blue-rgb),0.18);
+    color: var(--primary-middle);
+    background: linear-gradient(180deg, rgba(var(--brand-blue-rgb),0.02), transparent);
+}
+
+/* Inputs with neon focus */
+.input-group input, .input-group select, .input-group textarea {
+    /* tinted inputs with brand-blue accent for clarity */
+    background: linear-gradient(180deg, rgba(var(--brand-blue-rgb),0.04), rgba(255,255,255,0.02));
+    color: var(--text-color);
+    border: 1px solid rgba(var(--brand-blue-rgb),0.12);
+    padding: 12px 14px;
+    font-size: 16px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.02), 0 4px 14px rgba(var(--brand-blue-rgb),0.03);
+    border-radius: 8px;
+}
+.login-form .input-group input, .login-form .input-group textarea {
+    /* Login inputs: permanent deep background and white text */
+    background: var(--input-surface);
+    color: #ffffff;
+    border: 1px solid rgba(0,0,0,0.18);
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.3);
+    transition: box-shadow 180ms ease, transform 120ms ease;
+}
+
+.login-form .input-group input::placeholder, .login-form .input-group textarea::placeholder {
+    color: var(--input-placeholder);
+    opacity: 0.95;
+}
+
+/* Username/password inputs: revert to readable, solid dark input surface */
+#username, #password { background: var(--input-surface); color: #ffffff; border: 1px solid rgba(0,0,0,0.18); box-shadow: inset 0 2px 6px rgba(0,0,0,0.3); }
+#username::placeholder, #password::placeholder { color: var(--input-placeholder); opacity: 0.95; }
+
+/* Persistent visible border/glow for username and password so fields are always clearly identifiable */
+.login-form #username, .login-form #password {
+    border: 2px solid rgba(var(--persistent-border-rgb), 0.18); /* configurable persistent border */
+    box-shadow: 0 8px 30px rgba(var(--persistent-border-rgb),0.08), inset 0 2px 6px rgba(0,0,0,0.32);
+    transition: box-shadow 160ms ease, border-color 120ms ease, transform 120ms ease;
+}
+
+.login-form #username:focus, .login-form #password:focus {
+    border-color: rgba(var(--persistent-border-rgb),0.36);
+    box-shadow: 0 10px 36px rgba(var(--persistent-border-rgb),0.16), 0 0 0 4px rgba(var(--persistent-border-rgb),0.08);
+    transform: translateY(-1px);
+}
+
+/* Mobile responsiveness: slightly reduce glow on small screens to avoid visual clutter */
+@media (max-width: 600px) {
+    .login-form #username, .login-form #password {
+        border-width: 1.5px;
+        box-shadow: 0 6px 20px rgba(var(--neon-accent-rgb),0.06), inset 0 2px 6px rgba(0,0,0,0.32);
+    }
+}
+
+/* Apply same style to register/create-account inputs so they match login */
+.register-form .input-group input, .register-form .input-group textarea {
+    background: var(--input-surface);
+    color: #ffffff;
+    border: 1px solid rgba(0,0,0,0.18);
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.3);
+    transition: box-shadow 180ms ease, transform 120ms ease;
+}
+.register-form .input-group input::placeholder, .register-form .input-group textarea::placeholder {
+    color: var(--input-placeholder);
+    opacity: 0.95;
+}
+
+/* Focus-visible: subtle lift + stronger outer glow to indicate focus for keyboard users */
+.login-form .input-group input:focus-visible, .login-form .input-group textarea:focus-visible,
+.register-form .input-group input:focus-visible, .register-form .input-group textarea:focus-visible {
+    outline: none;
+    transform: translateY(-1px);
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.36), 0 10px 30px rgba(var(--brand-blue-rgb),0.12);
+    border-color: rgba(var(--neon-accent-rgb),0.28);
+}
+
+/* === Global input field visual rules requested by user === */
+/* Apply a darkened teal/neon background inside all input-like controls and white text */
+.input-group input, .input-group textarea, .input-group select,
+input, textarea, select {
+    background-color: rgba(var(--neon-accent-rgb), 0.06); /* subtle darkened surface */
+    color: #ffffff; /* ensure input text is white */
+}
+
+/* Keep placeholders Turkish Blue (#4DB6AC) as requested */
+input::placeholder, textarea::placeholder, select::placeholder,
+.input-group input::placeholder, .input-group textarea::placeholder {
+    color: #4DB6AC; /* Turkish Blue */
+    opacity: 0.95; /* visible but distinct from actual text */
+}
+
+/* Ensure our accessible custom-select (if present) inherits the same surface and text colors */
+.custom-select, .custom-select .selected, .custom-select .options {
+    background-color: rgba(var(--neon-accent-rgb), 0.06);
+    color: #ffffff;
+}
+
+/* Make focus states consistent with neon token but not overly bright for inputs */
+.input-group input:focus, .input-group select:focus, .input-group textarea:focus,
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    box-shadow: 0 8px 30px rgba(var(--neon-accent-rgb),0.08), 0 0 0 4px rgba(var(--neon-accent-rgb),0.08) inset;
+    border-color: rgba(var(--neon-accent-rgb),0.28);
+}
+
+/* === Settings Card styling === */
+.settings-card, #settings-modal .modal-content, .settings-content {
+    /* Solid card surface matching the primary background token */
+    background: var(--bg-start);
+    background-image: none;
+    border: 1px solid rgba(var(--neon-accent-rgb),0.06);
+    border-radius: 12px;
+    padding: 18px;
+    /* Add a subtle dark inner shadow and a soft top highlight for lifted depth */
+    box-shadow: inset 0 8px 20px rgba(0,0,0,0.36), inset 0 1px 0 rgba(0,0,0,0.12), 0 10px 36px rgba(0,0,0,0.48), 0 0 28px rgba(var(--neon-accent-rgb),0.06);
+}
+
+/* Small utility: ensure readonly inputs in settings keep the same appearance */
+.settings-content input[readonly], .settings-content input[disabled] {
+    background-color: rgba(var(--neon-accent-rgb),0.04);
+    color: #ffffff;
+}
+
+/* Neon button base - used by login/register and dashboard actions to maintain consistency */
+.btn-neon, #login-btn, #register-btn,
+.btn-transfer, .btn-paybill, .btn-etransfer, .btn-invest, .btn-settings {
+    /* Solid neon-accent background for buttons (non-transparent) */
+    background: var(--neon-accent) !important;
+    color: var(--neon-btn-text) !important; /* white text for contrast */
+    border: 1px solid rgba(0,0,0,0.12) !important; /* subtle dark border for depth */
+    box-shadow: 0 8px 28px rgba(var(--neon-accent-rgb),0.20);
+    text-shadow: none;
+    transition: transform 0.08s ease, box-shadow 0.12s ease;
+    font-weight: 700; /* bolder button text */
+    font-size: 1.02rem; /* slightly larger text for readability */
+}
+
+/* Get Started button: use tokens so we can provide alternate palettes easily */
+#get-started-btn {
+    /* Replaced gradient with a solid neon green CTA for consistent visibility */
+    background: var(--neon-green);
+    color: #ffffff; /* white text for clarity */
+    font-weight: 800;
+    border-radius: 12px;
+    padding: 12px 18px;
+    box-shadow: 0 12px 34px rgba(var(--neon-green-rgb),0.18), 0 4px 8px rgba(0,0,0,0.35);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+
+#get-started-btn:hover {
+    transform: translateY(-2px);
+    background: var(--neon-green-strong);
+    filter: brightness(1.04);
+}
+
+/* Keep the gradient visible and not dimmed on active/clicked state */
+#get-started-btn:active, #get-started-btn.active {
+    transform: translateY(0);
+    box-shadow: 0 8px 20px rgba(31,182,255,0.18);
+    filter: brightness(1.0);
+}
+
+/* Focus-visible with tokenized glow */
+#get-started-btn:focus-visible { outline: none; box-shadow: 0 0 0 6px var(--gs-focus-glow); }
+
+/* Alternate palettes for Get Started button - use these classes on the element to swap palettes quickly */
+.get-started--alt-high-contrast {
+    /* deep saturated blue with white text for strongest contrast */
+    --gs-stop-1: #0a3d66;
+    --gs-stop-2: #0b5fa8;
+    --gs-stop-3: #0077d6;
+    --gs-text-color: #ffffff;
+    --gs-focus-glow: rgba(0,119,214,0.22);
+}
+
+.get-started--alt-warm {
+    /* warm gradient variant that keeps dark text readable */
+    --gs-stop-1: #ffd57a;
+    --gs-stop-2: #ffb14d;
+    --gs-stop-3: #ff8a00;
+    --gs-text-color: #08120A; /* dark green-ish for contrast */
+    --gs-focus-glow: rgba(255,138,0,0.16);
+}
+
+/* Neon green utility for links and CTAs - used for inline Get Started and Forgot password */
+.link-neon-green, .link-green {
+    color: var(--neon-green);
+    text-decoration: none;
+    font-weight: 700;
+}
+.link-neon-green:focus, .link-green:focus {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(var(--neon-green-rgb),0.10);
+}
+.link-neon-green:hover, .link-green:hover {
+    color: var(--neon-green-strong);
+}
+
+/* Palette toggle control (developer helper) */
+.palette-toggle {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 9999;
+    background: rgba(0,0,0,0.6);
+    color: #ffffff;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+}
+.palette-toggle select {
+    background: transparent;
+    color: #ffffff;
+    border: none;
+}
+
+/* Palette classes that switch token values for previews */
+.palette-high-contrast {
+    --text-color: #ffffff;
+    --bg-start: #000000;
+    --bg-end: #020202;
+    --neon-accent: #00ffcc;
+    --neon-accent-rgb: 0,255,204;
+    --neon-green: #00ff88;
+    --neon-green-rgb: 0,255,136;
+}
+.palette-warm {
+    --neon-green: #f97316; /* warm orange preview */
+    --neon-green-rgb: 249,115,22;
+}
+.palette-cyan {
+    --neon-green: #06b6d4; /* cyan preview */
+    --neon-green-rgb: 6,182,212;
+}
+
+/* Access Card tooltip (visible on hover/focus) */
+.access-tooltip {
+    position: absolute;
+    left: 0;
+    top: calc(100% + 8px);
+    background: var(--card-bg);
+    color: var(--text-color);
+    padding: 8px 10px;
+    border-radius: 8px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+    font-size: 13px;
+    display: none; /* toggled via JS on hover/focus */
+    min-width: 220px;
+}
+.input-with-tooltip { position: relative; }
+.input-with-tooltip:focus-within .access-tooltip,
+.input-with-tooltip:hover .access-tooltip { display: block; }
+
+
+.get-started--alt-inverted {
+    /* bright gradient with dark text for display */
+    --gs-stop-1: #8ef0e0;
+    --gs-stop-2: #5bd3ff;
+    --gs-stop-3: #2fb6ff;
+    --gs-text-color: #00121f;
+    --gs-focus-glow: rgba(47,182,255,0.16);
+}
+
+/* Permanent highlight helper: use on primary CTAs that should always stay visually prominent */
+.permanent-highlight {
+    /* use Get Started tokens by default for a consistent highlighted CTA */
+    background: linear-gradient(90deg, var(--gs-stop-1) 0%, var(--gs-stop-2) 50%, var(--gs-stop-3) 100%);
+    color: var(--gs-text-color) !important;
+    box-shadow: 0 12px 34px rgba(31,182,255,0.18) !important;
+    border: none !important;
+    font-weight: 800 !important;
+}
+
+/* Links that should be permanently highlighted (e.g., Forgot password, inline Get started) */
+.permanent-link {
+    color: var(--gs-stop-2) !important; /* mid gradient stop as text color */
+    font-weight: 700;
+    text-decoration: none;
+}
+.permanent-link:hover, .permanent-link:focus {
+    text-decoration: underline;
+    color: var(--gs-stop-3) !important;
+}
+
+/* Ensure permanent highlighted elements don't dim on active/pressed state */
+.permanent-highlight:active, .permanent-highlight.active {
+    transform: translateY(0) !important;
+    filter: brightness(1) !important;
+    box-shadow: 0 8px 20px rgba(31,182,255,0.18) !important;
+}
+
+/* Input icon helpers */
+.input-with-icon { position: relative; display: flex; align-items: center; }
+.input-with-icon .input-icon { position: absolute; left: 12px; color: rgba(255,255,255,0.72); pointer-events: none; display:flex; align-items:center; justify-content:center; }
+.input-with-icon input { padding-left: 40px; }
+
+/* Permanent input (username/password) - uses persistent border token */
+.permanent-input {
+    border: 2px solid rgba(var(--persistent-border-rgb), 0.18) !important;
+    box-shadow: 0 8px 30px rgba(var(--persistent-border-rgb),0.08) !important;
+    background: var(--input-surface) !important;
+    color: #ffffff !important;
+}
+.permanent-input:focus { border-color: rgba(var(--persistent-border-rgb),0.36) !important; box-shadow: 0 10px 36px rgba(var(--persistent-border-rgb),0.16) !important; }
+
+/* Green link utility used for Get started and Forgot password */
+.link-green { color: #16a34a !important; /* Tailwind green-600 */ font-weight:700; }
+.link-green:hover, .link-green:focus { color: #15803d !important; }
+
+
+
+/* Hover/active: maintain neon color but increase depth slightly */
+.btn-neon:hover, #login-btn:hover, #register-btn:hover,
+.btn-transfer:hover, .btn-paybill:hover, .btn-etransfer:hover, .btn-invest:hover, .btn-settings:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.03);
+    /* Keep the background solid; slightly deepen shadow on hover */
+    box-shadow: 0 14px 44px rgba(var(--neon-accent-rgb),0.22);
+}
+.btn-neon:active, #login-btn:active, #register-btn:active,
+.btn-transfer:active, .btn-paybill:active, .btn-etransfer:active, .btn-invest:active, .btn-settings:active {
+    transform: translateY(0);
+    /* Keep solid background on active as well */
+    box-shadow: 0 6px 14px rgba(var(--neon-accent-rgb),0.12);
+}
+
+/* Ensure keyboard focus remains vivid and matches neon token */
+.btn-neon:focus-visible, #login-btn:focus-visible, #register-btn:focus-visible,
+.btn-transfer:focus-visible, .btn-paybill:focus-visible, .btn-etransfer:focus-visible, .btn-invest:focus-visible, .btn-settings:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 6px rgba(var(--neon-accent-rgb),0.22), 0 12px 36px rgba(var(--neon-accent-rgb),0.14);
+}
+
+/* ==========================
+   Accessibility overrides
+   Stronger contrast for key CTAs and modal content
+   Placed near EOF so rules cascade last
+   ========================== */
+
+/* Ensure .screen never ends up white due to other compiled CSS */
+.screen { background-color: var(--bg-start) !important; color: var(--text-color) !important; }
+
+/* Contact form CTAs: use neon green solid to guarantee contrast */
+.contactus-container .submit-btn,
+.contactus-container .close-btn,
+.notification-toast.success,
+.activate-btn,
+.action-btn,
+.btn.btn-filled {
+    background: var(--neon-green) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(0,0,0,0.22) !important;
+    box-shadow: 0 10px 34px rgba(var(--neon-green-rgb),0.26) !important;
+}
+
+/* Invest button: stronger darker green/purple depending on design; prefer neon-green for consistency */
+.btn-invest { background: linear-gradient(180deg, var(--neon-green-strong), var(--neon-green)) !important; color: #ffffff !important; }
+
+/* Modal content: ensure dark solid card background with readable white text */
+.modal, .modal .modal-content { background: var(--card-bg) !important; color: var(--text-color) !important; border-color: rgba(255,255,255,0.04) !important; }
+
+/* Buttons that might have used light text on light backgrounds in packaged CSS: force white text on colored buttons */
+.btn, .btn-primary, .btn-secondary { color: #ffffff !important; }
+
+
+/* For buttons that previously relied on darker dashboard accent, keep spacing and layout by composing with .dashboard-action */
+.dashboard-action.btn-transfer, .dashboard-action.btn-paybill, .dashboard-action.btn-etransfer, .dashboard-action.btn-invest, .dashboard-action.btn-settings {
+    /* preserve dashboard-action behavior but apply neon palette */
+    background: linear-gradient(135deg, rgba(var(--brand-blue-rgb),0.22), rgba(var(--brand-blue-strong-rgb),0.16));
+    color: #00121f;
+    border: 1px solid rgba(var(--brand-blue-rgb),0.38);
+    box-shadow: 0 10px 36px rgba(var(--brand-blue-rgb),0.14);
+}
+.input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+    box-shadow: 0 8px 30px rgba(var(--brand-blue-rgb),0.12), 0 0 10px rgba(var(--brand-blue-rgb),0.06) inset;
+    border-color: var(--brand-blue);
+    outline: none;
+}
+
+/* Make focus-visible even stronger for keyboard users */
+:focus-visible { outline: 5px solid rgba(var(--brand-blue-rgb), 0.32); outline-offset: 3px; }
+
+/* clearer placeholder and label colors for high readability */
+::placeholder { color: var(--input-placeholder); }
+.input-group label, .form-group label, label { color: var(--text-color); font-weight:600; }
+
+/* ensure helper and muted text are visible but less dominant */
+.field-help, .text-muted, .help-text { color: rgba(220,230,240,0.72); }
+
+/* stronger accessible focus ring */
+:focus-visible { outline: 4px solid rgba(var(--brand-blue-rgb), 0.26); outline-offset: 3px; }
+
+/* Transfer modal country-specific accents - when a country is chosen the body gains data-transfer-country */
+body[data-transfer-country="usa"] .modal#transfer-modal .input-group select,
+body[data-transfer-country="usa"] .modal#transfer-modal .input-group input {
+    border-color: rgba(0,180,255,0.95);
+    box-shadow: 0 6px 24px rgba(0,180,255,0.12), 0 0 12px rgba(0,180,255,0.06) inset;
+}
+body[data-transfer-country="canada"] .modal#transfer-modal .input-group select,
+body[data-transfer-country="canada"] .modal#transfer-modal .input-group input {
+    border-color: rgba(0,200,255,0.95);
+    box-shadow: 0 6px 24px rgba(0,200,255,0.12), 0 0 12px rgba(0,200,255,0.06) inset;
+}
+body[data-transfer-country="uk"] .modal#transfer-modal .input-group select,
+body[data-transfer-country="uk"] .modal#transfer-modal .input-group input {
+    border-color: rgba(40,160,255,0.95);
+    box-shadow: 0 6px 24px rgba(40,160,255,0.12), 0 0 12px rgba(40,160,255,0.06) inset;
+}
+/* Generic accent for other countries */
+body[data-transfer-country] .modal#transfer-modal .input-group select,
+body[data-transfer-country] .modal#transfer-modal .input-group input {
+    transform: translateY(-1px);
+}
+
+/* Improve visibility of select dropdowns and options */
+.modal#transfer-modal select {
+    color: var(--text-color);
+    background: rgba(var(--white-rgb), 0.06);
+    padding: 10px 12px;
+    border-radius: 6px;
+}
+.modal#transfer-modal select option {
+    background: rgba(4,8,16,0.98);
+    color: var(--text-color);
+}
+
+/* Make the active list or selected items very visible */
+.location-item.active, .location-item:hover { background: rgba(var(--brand-blue-rgb), 0.12); color: var(--text-color); }
+.service-card.active, .service-card:hover { box-shadow: 0 8px 30px rgba(var(--brand-blue-rgb), 0.10); transform: translateY(-2px); }
+
+/* Stronger option highlight for selects in transfer modal */
+.modal#transfer-modal select:focus, .modal#transfer-modal select:active { background: rgba(0,0,0,0.95); border-color: var(--brand-blue); }
+
+/* subtle neon accent for small UI pieces */
+.accent-glow { box-shadow: 0 6px 20px rgba(var(--brand-blue-rgb),0.12); }
+
+/* Styles extracted from find-locations.html */
+.find-locations-container .container { display: flex; flex: 1; }
+.find-locations-container .sidebar { width: 350px; background: var(--light-surface); box-shadow: 2px 0 12px var(--blue-20); display:flex; flex-direction:column; }
+.find-locations-container .header { background: var(--grad-header); color: var(--text-color); padding: 15px 20px; display:flex; align-items:center; justify-content:space-between; }
+.find-locations-container .header .header-content { display:flex; align-items:center; gap:15px; }
+.find-locations-container .logo { height:30px; width:auto; }
+.find-locations-container .home-btn { background: rgba(var(--white-rgb),0.06); border:none; color:var(--text-color); padding:8px 15px; border-radius:20px; cursor:pointer; transition:all 0.3s; font-size:14px; display:flex; align-items:center; gap:5px; }
+.find-locations-container .home-btn:hover { background: rgba(var(--white-rgb),0.12); transform: translateY(-1px); }
+.find-locations-container .search-container { padding:15px 20px; border-bottom:1px solid rgba(var(--white-rgb),0.04); }
+.find-locations-container .search-box { display:flex; align-items:center; background: rgba(var(--white-rgb),0.02); border-radius:4px; padding:8px 12px; border:1px solid rgba(var(--white-rgb),0.04); }
+.find-locations-container .search-box input { flex:1; border:none; background:transparent; padding:8px; font-size:16px; outline:none; color:var(--text-color); }
+.find-locations-container .locations-list { list-style-type:none; flex:1; overflow-y:auto; }
+.find-locations-container .location-item { padding:15px 20px; border-bottom:1px solid rgba(var(--white-rgb),0.03); cursor:pointer; transition:background-color 0.2s; }
+.find-locations-container .location-item:hover, .find-locations-container .location-item.active { background: rgba(var(--brand-blue-rgb),0.04); }
+.find-locations-container .location-name { font-size:16px; margin-bottom:5px; font-weight:500; }
+.find-locations-container .location-address { font-size:14px; color:var(--text-muted); }
+.find-locations-container .map-container { flex:1; position:relative; }
+.find-locations-container #map { height:100%; width:100%; }
+.find-locations-container .map-controls { position:absolute; top:20px; right:20px; z-index:1000; background: rgba(var(--white-rgb),0.02); border-radius:4px; box-shadow:0 6px 20px rgba(var(--brand-blue-rgb),0.06); overflow:hidden; display:flex; }
+.find-locations-container .map-btn { padding:10px 15px; background:transparent; border:none; cursor:pointer; font-size:14px; transition:all 0.18s ease; color:var(--text-color); border-radius:6px; }
+.find-locations-container .map-btn:hover { background: rgba(var(--brand-blue-rgb),0.06); transform:translateY(-1px); }
+.find-locations-container .map-btn:focus-visible { outline:none; box-shadow: 0 0 0 6px rgba(var(--brand-blue-rgb),0.12), 0 0 0 1px rgba(var(--brand-blue-strong-rgb),0.6); }
+.find-locations-container .map-btn.active { background: linear-gradient(90deg, rgba(var(--brand-blue-rgb),0.16), rgba(var(--brand-blue-rgb),0.08)); color:var(--bg-start); box-shadow:0 10px 26px rgba(var(--brand-blue-rgb),0.10); }
+.find-locations-container .footer { padding:15px 20px; text-align:center; color:var(--text-muted); font-size:14px; background: rgba(var(--white-rgb),0.01); border-top:1px solid rgba(var(--white-rgb),0.02); }
+.find-locations-container .map-legend { position:absolute; bottom:20px; left:20px; z-index:1000; background: rgba(var(--white-rgb),0.96); color: var(--text-dark); border-radius:4px; box-shadow:0 2px 10px rgba(0,0,0,0.4); padding:10px 15px; font-size:14px; }
+.find-locations-container .legend-item { display:flex; align-items:center; margin-bottom:5px; }
+.find-locations-container .legend-color { width:12px; height:12px; border-radius:50%; margin-right:8px; }
+.find-locations-container .us-color { background-color: var(--brand-blue); }
+.find-locations-container .canada-color { background-color: var(--brand-blue-strong); }
+@media (max-width: 768px) {
+    .find-locations-container .container { flex-direction:column; }
+    .find-locations-container .sidebar { width:100%; height:40vh; }
+    .find-locations-container .map-container { height:60vh; }
+    .find-locations-container .header h1 { font-size:16px; }
+    .find-locations-container .logo { height:25px; }
+}
+@media (max-width: 480px) {
+    .find-locations-container .header { padding:12px 15px; }
+    .find-locations-container .header h1 { font-size:14px; }
+    .find-locations-container .logo { height:20px; }
+}
+
+/* Styles extracted from contactus.html (scoped) */
+.contactus-container header { background: rgba(var(--white-rgb),0.02); padding:15px 0; border-bottom:1px solid rgba(var(--white-rgb),0.02); box-shadow: 0 6px 20px rgba(var(--brand-blue-rgb),0.06); }
+.contactus-container .header-content { max-width:1200px; margin:0 auto; padding:0 20px; display:flex; align-items:center; justify-content:space-between; }
+.contactus-container .logo { height:40px; }
+.contactus-container .home-btn { background: linear-gradient(90deg, rgba(var(--brand-blue-rgb),0.12), rgba(var(--brand-blue-rgb),0.06)); color:var(--bg-start); border:none; padding:10px 20px; border-radius:25px; cursor:pointer; font-weight:600; transition: all 0.3s ease; display:flex; align-items:center; gap:8px; text-decoration:none; }
+.contactus-container .contact-container { display:flex; flex-direction:column; background: rgba(var(--white-rgb),0.02); border-radius:8px; box-shadow:0 6px 20px rgba(var(--brand-blue-rgb),0.06); overflow:hidden; margin-top:30px; }
+.contactus-container .contact-header { background: linear-gradient(90deg, rgba(var(--brand-blue-rgb),0.12), rgba(var(--brand-blue-rgb),0.06)); color:var(--text-color); padding:25px; text-align:center; }
+.contactus-container .contact-header h1 { font-size:32px; margin-bottom:10px; font-weight:600; }
+.contactus-container .contact-header p { font-size:16px; opacity:0.9; }
+.contactus-container .contact-content { display:flex; flex-wrap:wrap; }
+.contactus-container .contact-options { flex:1; min-width:300px; padding:30px; }
+.contactus-container .contact-option { display:flex; align-items:center; padding:18px 0; border-bottom:1px solid rgba(var(--white-rgb),0.02); cursor:pointer; transition:all 0.3s ease; }
+.contactus-container .contact-option:hover { background-color: rgba(var(--white-rgb),0.02); padding-left:10px; }
+.contactus-container .option-icon { width:50px; height:50px; background: rgba(var(--brand-blue-rgb),0.06); border-radius:50%; display:flex; align-items:center; justify-content:center; margin-right:20px; color:var(--primary-middle); font-size:20px; }
+.contactus-container .option-text h3 { font-size:18px; margin-bottom:5px; color:var(--success); font-weight:600; }
+.contactus-container .option-text p { font-size:14px; color:var(--text-muted); }
+.contactus-container .contact-form-container { flex:1; min-width:300px; padding:30px; background: rgba(var(--white-rgb),0.01); }
+.contactus-container .form-header { margin-bottom:25px; color:var(--success); }
+.contactus-container .form-header h2 { font-size:24px; margin-bottom:8px; font-weight:600; }
+.contactus-container .contact-form { display:flex; flex-direction:column; }
+.contactus-container .form-group { margin-bottom:20px; }
+.contactus-container .form-group label { display:block; margin-bottom:8px; font-weight:bold; color:var(--text-muted); }
+.contactus-container .form-group input, .contactus-container .form-group textarea, .contactus-container .form-group select { width:100%; padding:12px 15px; border:1px solid rgba(var(--white-rgb),0.02); border-radius:4px; font-size:16px; transition:border 0.3s; background: rgba(var(--white-rgb),0.01); color:var(--text-color); }
+.contactus-container .form-group input:focus, .contactus-container .form-group textarea:focus, .contactus-container .form-group select:focus { border-color: var(--primary-middle); outline:none; box-shadow: 0 0 0 6px var(--glow-medium); }
+.contactus-container .form-group textarea { height:120px; resize:vertical; }
+.contactus-container .submit-btn { background: var(--neon-green); color: #ffffff; border:none; padding:14px 20px; border-radius:4px; cursor:pointer; font-size:16px; font-weight:bold; transition:background-color 0.18s ease, transform 0.12s ease; margin-top:10px; box-shadow: 0 8px 28px rgba(var(--neon-green-rgb),0.18); }
+.contactus-container .submit-btn:hover { background: var(--neon-green-strong); transform: translateY(-1px); }
+.contactus-container .sign-in-section { text-align:center; margin-top:20px; padding-top:20px; border-top:1px solid rgba(var(--white-rgb),0.02); }
+.contactus-container .modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background-color: rgba(var(--card-bg-rgb), 0.96) !important; z-index:1000; align-items:center; justify-content:center; }
+.contactus-container .modal-content { background: var(--card-bg); padding:30px; border-radius:8px; max-width:500px; width:90%; text-align:center; box-shadow:0 4px 20px rgba(0,0,0,0.4); }
+.contactus-container .close-btn { background: var(--neon-green); color:white; border:none; padding:10px 20px; border-radius:4px; cursor:pointer; margin-top:20px; font-weight:bold; box-shadow: 0 6px 20px rgba(var(--neon-green-rgb),0.14); }
+@media (max-width: 768px) {
+    .contactus-container .contact-content { flex-direction:column; }
+    .contactus-container .contact-options, .contactus-container .contact-form-container { width:100%; }
+    .contactus-container .contact-header h1 { font-size:28px; }
+    .contactus-container .contact-option { padding:15px 0; }
+}
+@media (max-width: 480px) {
+    .contactus-container .container { padding:10px; }
+    .contactus-container .contact-options, .contactus-container .contact-form-container { padding:20px; }
+    .contactus-container .option-icon { width:40px; height:40px; margin-right:15px; font-size:18px; }
+}
+
+
+/* Screen Management */
+.screen {
+    display: none;
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: 0 5px 20px var(--black-20);
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    min-height: 600px;
+}
+
+.screen.active {
+    display: block;
+}
+
+/* Landing Page Styles */
+.landing-header {
+    /* slightly darker neon gradient for landing header to improve contrast */
+    background: linear-gradient(45deg, rgba(var(--brand-blue-rgb),0.98) 0%, rgba(var(--brand-blue-strong-rgb),0.96) 50%, rgba(1,4,12,0.98) 100%);
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--text-color);
+    position: relative;
+    overflow: hidden;
+}
+
+/* slightly stronger overlay to tone down brightness on landing header */
+.landing-header::after{
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.32));
+    pointer-events: none;
+}
+
+.st-logo-large {
+    width: 80px;
+    height: 80px;
+    background: var(--card-bg);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-dark);
+    font-weight: bold;
+    font-size: 36px;
+    margin: 0 auto 20px;
+    box-shadow: 0 8px 24px var(--primary-shadow);
+}
+/* Ensure logo images fit into ST circular placeholders without changing layout */
+.st-logo-large img, .st-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+    background: white;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+.td-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.landing-title {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.landing-subtitle {
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+/* Prominent form and selection styles for login/transfer visibility */
+.prominent .input-group label,
+#login-screen .input-group label {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    color: var(--text-color);
+    display: block;
+    margin-bottom: 8px;
+}
+
+.prominent .input-group input,
+.prominent .input-group select,
+.prominent .input-group textarea,
+#login-screen .input-group input,
+#login-screen .input-group select {
+    background: var(--white-02);
+    color: var(--text-dark);
+    font-size: 16px;
+    padding: 14px 16px;
+    border: 2px solid rgba(var(--brand-blue-rgb), 0.08);
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(var(--brand-blue-rgb), 0.06);
+    transition: box-shadow 0.18s ease, border-color 0.18s ease, transform 0.08s ease;
+}
+
+.prominent .input-group input::placeholder,
+#login-screen .input-group input::placeholder {
+    color: rgba(4,37,61,0.45); /* subdued dark placeholder for readability */
+}
+
+.prominent .input-group input:focus,
+.prominent .input-group select:focus,
+#login-screen .input-group input:focus,
+#login-screen .input-group select:focus {
+    outline: none;
+    border-color: var(--primary-middle);
+    box-shadow: 0 8px 30px var(--glow);
+    transform: translateY(-1px);
+    color: var(--text-dark);
+}
+
+/* Make password toggle button sit flush and visible */
+.password-input-container {
+    position: relative;
+}
+.password-input-container .password-toggle {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--primary-middle);
+    font-size: 16px;
+}
+
+/* Improve selection visibility */
+::selection {
+    background: var(--primary-middle);
+    color: var(--primary-end);
+}
+
+/* Ensure select options render legible text on common browsers (default fallback) */
+select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    color: var(--text-color);
+    background: rgba(var(--white-rgb), 0.02);
+    border: 1px solid rgba(var(--white-rgb),0.06);
+    padding: 10px 12px;
+    border-radius: 6px;
+}
+
+/* Global dropdown/select accessibility overrides (admin-first) */
+/* Apply high-contrast colors for all <select> dropdowns and common custom dropdown menus.
+   Keeps layout/size but ensures readable text against dark backgrounds. */
+select, .select, .dropdown select, .admin-form select, .admin-dashboard-content select, .modal select {
+    background: rgba(var(--admin-bg-rgb), 0.92);
+    color: var(--admin-text) !important;
+    border: 1px solid rgba(255,255,255,0.06) !important;
+    -webkit-text-fill-color: var(--admin-text) !important; /* Safari */
+}
+
+/* Dropdown option styling (best-effort: some UAs ignore option styles) */
+select option,
+.admin-form select option,
+.admin-dashboard-content select option,
+.modal select option {
+    background: rgb(var(--admin-bg-rgb));
+    color: var(--admin-text);
+}
+
+/* Disabled/placeholder option appears muted but readable */
+select option[disabled], select option[value=""] { color: rgba(255,255,255,0.62); }
+
+/* Focus/active state for selects */
+select:focus, .admin-form select:focus, .admin-dashboard-content select:focus, .modal select:focus {
+    outline: none;
+    box-shadow: 0 0 0 6px rgba(var(--dashboard-accent-rgb), 0.12);
+    border-color: rgba(var(--dashboard-accent-rgb), 0.9);
+}
+
+/* Common custom dropdown/menu components */
+.dropdown, .dropdown-menu, .menu, .menu-list {
+    background: linear-gradient(180deg, rgba(var(--admin-bg-rgb),0.98), rgba(6,12,20,0.96));
+    color: var(--admin-text);
+    border: 1px solid rgba(255,255,255,0.04);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+.dropdown-menu a, .dropdown-menu li, .menu-list li, .menu-item { color: var(--admin-text); }
+.dropdown-menu a:hover, .menu-list li:hover, .dropdown .active { background: rgba(var(--dashboard-accent-rgb),0.08); color: var(--admin-text); }
+
+/* Preserve the existing caret/pseudo-element styling by not changing sizing/layout */
+.select, select { min-height: 40px; }
+
+/* Ensure inputs/selects used in admin forms are readable when disabled too */
+.admin-form select:disabled, .admin-dashboard-content select:disabled { color: rgba(255,255,255,0.6); background: rgba(var(--admin-bg-rgb),0.88); }
+
+/* Custom select component styles (replaces native <select> for consistent cross-browser look) */
+.custom-select {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    min-height: 42px;
+    /* make the custom select a visible surface (non-transparent) */
+    background: linear-gradient(180deg, rgba(var(--neon-accent-rgb),0.10), rgba(var(--neon-accent-rgb),0.10));
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 8px;
+    color: var(--admin-text);
+}
+.custom-select .cs-trigger {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 12px; cursor: pointer; width:100%; background: transparent; border: none; color: inherit;
+    transition: box-shadow 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+.custom-select .cs-trigger:focus-visible { outline: none; box-shadow: 0 0 0 6px rgba(var(--brand-blue-rgb),0.12), 0 0 0 1px rgba(var(--brand-blue-strong-rgb),0.6); border-color: rgba(var(--brand-blue-strong-rgb),0.6); }
+.custom-select .cs-label { flex:1; text-align:left; }
+.custom-select .cs-caret { margin-left: 10px; color: rgba(255,255,255,0.9); }
+.custom-select .cs-options {
+    position: absolute; left: 0; right: 0; top: calc(100% + 6px);
+    background: linear-gradient(180deg, rgba(var(--admin-bg-rgb),0.98), rgba(6,12,20,0.96));
+    border: 1px solid rgba(255,255,255,0.04); border-radius: 10px; z-index: 1200;
+    /* increase visible rows and allow comfortable scrolling */
+    max-height: 520px; /* larger dropdown so more countries are visible */
+    overflow:auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.62);
+}
+.custom-select .cs-option { padding: 10px 12px; cursor: pointer; color: var(--admin-text); border-radius:6px; margin:4px; }
+
+.custom-select .cs-option { font-size: 15px; padding: 12px 14px; }
+.custom-select .cs-option:hover, .custom-select .cs-option[aria-selected="true"] { background: rgba(var(--brand-blue-rgb),0.08); color: var(--text-color); }
+.custom-select .cs-option[aria-selected="true"], .custom-select .cs-option:hover { background: rgba(var(--brand-blue-rgb),0.10); color: rgb(var(--brand-blue-strong-rgb)); }
+.custom-select .cs-option.disabled { color: rgba(255,255,255,0.6); cursor: not-allowed; }
+.custom-select.cs-open .cs-trigger { box-shadow: 0 6px 24px rgba(var(--brand-blue-rgb),0.06) inset, 0 0 0 6px rgba(var(--brand-blue-rgb),0.08); }
+
+/* Small caret icon fallback for older devices */
+.cs-caret::after { content: "\25BE"; font-size: 12px; }
+
+/* Focus-visible for accessibility */
+:focus-visible {
+    outline: 3px solid rgba(var(--brand-blue-rgb), 0.12);
+    outline-offset: 2px;
+}
+
+.landing-content {
+    padding: 40px 20px 20px;
+    text-align: center;
+}
+
+.landing-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+/* Landing action buttons: permanent light neon blue, hover to stronger accent */
+#get-started-btn, #landing-login-btn {
+    background: linear-gradient(180deg, rgba(var(--landing-btn-rgb),1), rgba(var(--landing-btn-rgb),0.92));
+    color: #021424; /* dark text for readability */
+    border: none;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-weight:700;
+    cursor:pointer;
+    box-shadow: 0 10px 36px rgba(var(--landing-btn-rgb),0.15), 0 0 22px rgba(var(--landing-btn-rgb),0.08);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease, background 0.14s ease;
+}
+
+#get-started-btn:hover, #landing-login-btn:hover {
+    background: linear-gradient(180deg, rgba(var(--landing-btn-hover-rgb),1), rgba(var(--landing-btn-hover-rgb),0.92));
+    box-shadow: 0 14px 46px rgba(var(--landing-btn-hover-rgb),0.16), 0 0 28px rgba(var(--landing-btn-hover-rgb),0.12);
+    transform: translateY(-2px);
+}
+
+#get-started-btn:active, #landing-login-btn:active {
+    transform: translateY(0);
+    filter: brightness(0.98);
+}
+
+#get-started-btn:focus, #landing-login-btn:focus { outline: none; box-shadow: 0 0 0 6px rgba(var(--landing-btn-hover-rgb),0.12); }
+
+/* persistent selected state matching hover */
+.landing-action.is-selected {
+    background: linear-gradient(180deg, rgba(var(--landing-btn-hover-rgb),1), rgba(var(--landing-btn-hover-rgb),0.92));
+    box-shadow: 0 14px 46px rgba(var(--landing-btn-hover-rgb),0.16), 0 0 28px rgba(var(--landing-btn-hover-rgb),0.12);
+    transform: translateY(-2px);
+}
+
+/* Generic persistent selection style for other buttons */
+.persistent-action.is-selected,
+button.persistent-action.is-selected {
+    background: linear-gradient(180deg, rgba(var(--landing-btn-hover-rgb),1), rgba(var(--landing-btn-hover-rgb),0.92)) !important;
+    color: #ffffff !important;
+    box-shadow: 0 14px 46px rgba(var(--landing-btn-hover-rgb),0.16), 0 0 28px rgba(var(--landing-btn-hover-rgb),0.12) !important;
+    transform: translateY(-2px) !important;
+}
+
+.btn {
+    padding: 16px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: var(--neon-accent);
+    color: #ffffff;
+    box-shadow: 0 8px 24px rgba(var(--neon-accent-rgb),0.14);
+    border: 1px solid rgba(255,255,255,0.04);
+}
+
+.btn-primary:hover {
+    background: var(--neon-accent-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(var(--neon-accent-dark-rgb),0.16);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--primary-start);
+    border: 2px solid var(--primary-start);
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(90deg, var(--primary-start), var(--primary-middle));
+    color: var(--text-dark);
+    transform: translateY(-2px);
+}
+
+/* Blue button state when inputs are filled */
+.btn.btn-filled {
+    background: linear-gradient(135deg, var(--primary-start) 0%, var(--primary-middle) 50%, var(--primary-end) 100%) !important;
+    color: var(--text-dark) !important;
+    border: 2px solid var(--primary-start) !important;
+    box-shadow: 0 8px 24px var(--primary-shadow) !important;
+}
+
+.btn.btn-filled:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px var(--blue-30, var(--blue-30)) !important;
+}
+
+.landing-features {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+}
+
+.feature-item {
+    text-align: center;
+    color: var(--muted-gray);
+}
+
+.feature-item i {
+    font-size: 24px;
+    color: var(--primary-start);
+    margin-bottom: 8px;
+    display: block;
+}
+
+.feature-item span {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Login/Register Header Styles */
+.login-header, .register-header, .dashboard-header, .admin-dashboard-header {
+    background-color: var(--brand-blue);
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    color: white;
+}
+
+/* Admin-themed overrides (high-contrast) */
+.admin-dashboard-header {
+    background: linear-gradient(90deg, rgba(var(--admin-accent-rgb),0.98), rgba(2,12,24,0.95));
+    color: var(--admin-text);
+}
+
+.admin-dashboard-content, .admin-controls, .admin-form {
+    background: linear-gradient(180deg, rgba(var(--admin-bg-rgb),0.96), rgba(6,18,30,0.94));
+    color: var(--admin-text);
+    border: 1px solid rgba(255,255,255,0.04);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+}
+
+.admin-controls .admin-btn, .admin-form .btn-admin, .admin-dashboard-content .btn-admin {
+    background: linear-gradient(180deg, rgba(var(--admin-accent-rgb),1), rgba(0,150,120,0.92));
+    color: #02221a;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(var(--admin-accent-rgb),0.12);
+}
+
+/* Manage Users button: use admin-btn style (no white background) */
+#manage-users-btn {
+    background: linear-gradient(180deg, rgba(var(--admin-accent-rgb),0.98), rgba(0,120,100,0.92));
+    color: var(--admin-text);
+    border: none;
+}
+
+/* Download / CSV / Email buttons with clear colors */
+.btn-json { background: linear-gradient(180deg, rgba(0,200,100,1), rgba(0,160,80,0.94)); color: #042417; }
+.btn-json:hover { box-shadow: 0 12px 34px rgba(0,200,100,0.14); transform: translateY(-2px); }
+
+.btn-csv { background: linear-gradient(180deg, rgba(0,140,255,1), rgba(0,100,215,0.94)); color: #021a3a; }
+.btn-csv:hover { box-shadow: 0 12px 34px rgba(0,140,255,0.14); transform: translateY(-2px); }
+
+.btn-email { background: linear-gradient(180deg, rgba(255,120,60,1), rgba(220,80,40,0.94)); color: #2a0b00; }
+.btn-email:hover { box-shadow: 0 12px 34px rgba(255,120,60,0.14); transform: translateY(-2px); }
+
+/* ensure admin text, labels and small UI pieces are high contrast */
+.admin-dashboard-content h2, .admin-controls h3, .admin-form h2, .admin-form label { color: var(--admin-text); }
+
+/* Force high-contrast text throughout admin panels */
+.admin-dashboard-content, .admin-controls, .admin-form {
+    color: var(--admin-text) !important;
+}
+
+.admin-dashboard-content p, .admin-dashboard-content span, .admin-dashboard-content a,
+.admin-controls p, .admin-controls span, .admin-controls a,
+.admin-form p, .admin-form span, .admin-form a,
+.admin-form label, .admin-form small, .admin-form .field-help {
+    color: var(--admin-text) !important;
+}
+
+/* Inputs, selects, textareas in admin should be high contrast */
+.admin-form input, .admin-form select, .admin-form textarea,
+.admin-dashboard-content input, .admin-dashboard-content select, .admin-dashboard-content textarea {
+    background: var(--input-surface);
+    color: var(--admin-text) !important;
+    border: 1px solid rgba(var(--admin-accent-rgb),0.14) !important;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.36);
+}
+
+/* Placeholder and helper text */
+.admin-form ::placeholder, .admin-dashboard-content ::placeholder { color: rgba(255,255,255,0.72) !important; }
+
+/* Tables and lists */
+.admin-dashboard-content table, .admin-controls table { color: var(--admin-text) !important; }
+.admin-dashboard-content th, .admin-dashboard-content td, .admin-controls th, .admin-controls td { color: var(--admin-text) !important; border-color: rgba(255,255,255,0.06); }
+
+/* icons and small UI bits */
+.admin-dashboard-content i, .admin-controls i, .admin-form i { color: var(--admin-text) !important; }
+
+/* Links inside admin panels use admin-accent for visibility */
+.admin-dashboard-content a, .admin-controls a, .admin-form a { color: var(--admin-accent) !important; text-decoration: underline; }
+
+/* strong/highlighted text in admin panels */
+.admin-dashboard-content strong, .admin-controls strong, .admin-form strong { color: var(--admin-text) !important; font-weight:700; }
+
+/* Manage Users panel specific styling */
+#manage-users-form {
+    background: linear-gradient(180deg, rgba(var(--admin-bg-rgb),0.96), rgba(6,18,30,0.94));
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 18px;
+    border-radius: 10px;
+    color: var(--admin-text);
+}
+
+/* Confirm modal styles */
+.confirm-modal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.5);
+    z-index: 9999;
+}
+.confirm-modal .modal-content.small {
+    width: 420px;
+    max-width: 92%;
+    padding: 18px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, rgba(10,20,30,0.98), rgba(6,12,24,0.96));
+    color: var(--admin-text);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+}
+.confirm-modal .confirm-actions { display:flex; gap:10px; justify-content:flex-end; margin-top:12px; }
+.confirm-modal .confirm-actions .btn { min-width:110px; }
+.confirm-modal[aria-hidden="true"] { display: none; }
+
+/* Admin controls: active state for view-all-users card */
+.admin-controls .admin-btn.active-view {
+    box-shadow: 0 12px 30px rgba(var(--dashboard-accent-rgb),0.12);
+    transform: translateY(-2px);
+    border-color: rgba(var(--dashboard-accent-rgb),0.12);
+}
+
+#manage-users-form .user-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+#manage-users-form .user-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    /* stronger, darker card background for readability */
+    background: linear-gradient(90deg, rgba(6,18,30,0.84), rgba(var(--admin-accent-rgb),0.05));
+    border: 1px solid rgba(255,255,255,0.04);
+}
+
+#manage-users-form .user-card .avatar {
+    width: 42px; height:42px; border-radius:50%; background: var(--card-bg); display:flex; align-items:center; justify-content:center; color:var(--admin-text); font-weight:700;
+}
+
+/* meta text visibility */
+#manage-users-form .user-card .meta .name { font-weight:700; color: var(--admin-text); }
+#manage-users-form .user-card .meta .handle { color: rgba(255,255,255,0.88); font-size:0.95rem; }
+#manage-users-form .user-card .meta .email { color: rgba(255,255,255,0.82); font-size:0.9rem; }
+
+/* action buttons on each user row */
+#manage-users-form .user-card .actions {
+    display: flex; gap: 8px; align-items: center; margin-left: 12px;
+}
+
+#manage-users-form .user-card .action-btn {
+    padding: 6px 10px; border-radius: 8px; border: none; cursor: pointer; font-weight:600; font-size:0.85rem;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
+}
+
+#manage-users-form .user-card .action-btn:focus { outline: 3px solid rgba(255,255,255,0.08); box-shadow: 0 6px 20px rgba(0,0,0,0.5); }
+
+/* specific action colors */
+#manage-users-form .user-card .action-btn.edit {
+    background: linear-gradient(180deg, rgba(var(--landing-btn-rgb),1), rgba(var(--dashboard-accent-rgb),0.95));
+    color: white;
+    box-shadow: 0 8px 30px rgba(var(--landing-btn-rgb),0.08);
+}
+#manage-users-form .user-card .action-btn.edit:hover { transform: translateY(-2px); }
+
+#manage-users-form .user-card .action-btn.deactivate {
+    background: linear-gradient(180deg, rgba(255,150,60,1), rgba(220,110,40,0.95));
+    color: #2a0b00;
+    box-shadow: 0 8px 30px rgba(255,140,60,0.08);
+}
+#manage-users-form .user-card .action-btn.deactivate:hover { transform: translateY(-2px); }
+
+#manage-users-form .user-card .action-btn.activate {
+    background: linear-gradient(180deg, rgba(var(--status-active-rgb),1), rgba(0,160,100,0.95));
+    color: white;
+    box-shadow: 0 8px 30px rgba(var(--status-active-rgb),0.08);
+}
+#manage-users-form .user-card .action-btn.activate:hover { transform: translateY(-2px); }
+
+#manage-users-form .user-card .action-btn.delete {
+    background: linear-gradient(180deg, rgba(180,40,40,1), rgba(140,30,30,0.96));
+    color: white;
+    box-shadow: 0 8px 30px rgba(180,40,40,0.18);
+}
+#manage-users-form .user-card .action-btn.delete:hover { transform: translateY(-2px); }
+
+#manage-users-form .user-card .meta {
+    flex:1; min-width:0;
+}
+
+#manage-users-form .user-card .meta .name { font-weight:700; color: var(--admin-text); }
+#manage-users-form .user-card .meta .handle { color: rgba(255,255,255,0.78); font-size:0.95rem; }
+#manage-users-form .user-card .meta .email { color: rgba(255,255,255,0.72); font-size:0.9rem; }
+
+#manage-users-form .user-card .status {
+    min-width:110px; text-align:right; font-weight:700; padding:6px 10px; border-radius:999px; font-size:0.9rem;
+}
+
+#manage-users-form .user-card .status.active { background: rgba(var(--status-active-rgb),0.12); color: rgba(var(--status-active-rgb),1); border: 1px solid rgba(var(--status-active-rgb),0.18); }
+#manage-users-form .user-card .status.inactive { background: rgba(var(--status-inactive-rgb),0.12); color: rgba(var(--status-inactive-rgb),1); border: 1px solid rgba(var(--status-inactive-rgb),0.12); }
+#manage-users-form .user-card .status.suspended { background: rgba(var(--status-suspended-rgb),0.12); color: rgba(var(--status-suspended-rgb),1); border: 1px solid rgba(var(--status-suspended-rgb),0.18); }
+
+#manage-users-form .user-card:hover { box-shadow: 0 8px 30px rgba(var(--admin-accent-rgb),0.06); transform: translateY(-2px); }
+
+.back-btn, .logout-btn {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--white-2);
+    border: none;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover, .logout-btn:hover {
+    background: var(--white-02);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.logo-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.st-logo {
+    width: 50px;
+    height: 50px;
+    background: var(--card-bg);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--brand-blue);
+    font-weight: bold;
+    font-size: 22px;
+}
+
+.login-header h1, .register-header h1, .dashboard-header h1, .admin-dashboard-header h1 {
+    font-size: 24px;
+    font-weight: 500;
+}
+
+/* Form Styles */
+.login-form, .register-form {
+    padding: 30px 20px 20px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text-dark);
+    font-size: 14px;
+}
+
+.input-group input, .input-group select, .input-group textarea {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid var(--white-06);
+    border-radius: 6px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background: var(--white-02);
+    color: var(--text-color);
+    /* Improved visibility for input fields */
+    box-shadow: inset 0 1px 0 var(--white-02);
+}
+
+.input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+    border-color: var(--primary-middle);
+    outline: none;
+    box-shadow: 0 0 0 6px var(--glow);
+}
+
+/* Placeholder color for better contrast */
+::placeholder {
+    color: var(--white-06);
+}
+
+.input-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.password-input-container {
+    position: relative;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--muted-gray);
+    font-size: 16px;
+    transition: color 0.3s ease;
+}
+
+.password-toggle:hover {
+    color: var(--primary-start);
+}
+
+.forgot-password {
+    margin-bottom: 20px;
+}
+
+.forgot-password a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.forgot-password a:hover {
+    text-decoration: underline;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 8px;
+}
+
+.remember-me input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+}
+
+.remember-me label {
+    margin: 0;
+    font-weight: normal;
+    font-size: 14px;
+    color: var(--muted-gray);
+}
+
+.signup-section, .login-section {
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+.signup-section p, .login-section p {
+    color: var(--muted-gray);
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+.signup-section a, .login-section a {
+    color: var(--brand-blue);
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.signup-section a:hover, .login-section a:hover {
+    text-decoration: underline;
+}
+
+.bold {
+    font-weight: 700;
+}
+
+/* Message Styles */
+.error-message, .success-message {
+    padding: 12px 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    display: none;
+}
+
+.error-message {
+    background-color: var(--light-surface);
+    color: var(--danger);
+    border: 1px solid var(--danger);
+}
+
+.success-message {
+    background-color: var(--light-surface);
+    color: var(--success);
+    border: 1px solid var(--success);
+}
+
+/* Image Upload Styles */
+.image-upload-container {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.image-upload-label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text-dark);
+    font-size: 14px;
+}
+
+.upload-btn {
+    background-color: var(--brand-blue);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.upload-btn:hover {
+    background-color: var(--brand-blue-dark);
+    transform: translateY(-1px);
+}
+
+.image-preview {
+    width: 100px;
+    height: 100px;
+    border: 2px dashed var(--muted-lighter);
+    border-radius: 8px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: var(--light-surface);
+}
+
+.image-preview img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.image-preview-placeholder {
+    text-align: center;
+    color: var(--muted-gray);
+    font-size: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.image-preview-placeholder i {
+    font-size: 24px;
+    color: var(--muted-gray);
+}
+
+/* Dashboard Styles */
+.dashboard-content, .admin-dashboard-content {
+    padding: 20px;
+    max-height: calc(100vh - 200px);
+    overflow-y: auto;
+}
+
+.profile-image-container {
+    text-align: center;
+    margin-bottom: 20px;
+    position: relative;
+    padding-top: 10px;
+}
+
+.profile-image-display {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    overflow: hidden;
+    border: 3px solid #00A3FF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--light-surface);
+    box-shadow: 0 4px 15px rgba(0, 163, 255, 0.2);
+}
+
+.profile-image-display img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.profile-image-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted-gray);
+    font-size: 10px;
+    height: 100%;
+}
+
+.profile-image-placeholder i {
+    font-size: 24px;
+    color: var(--muted-gray);
+    margin-bottom: 5px;
+}
+
+.time-date-display {
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 15px;
+        background: linear-gradient(135deg, var(--brand-blue) 0%, var(--brand-blue-dark) 100%);
+    border-radius: 8px;
+    color: white;
+}
+
+.current-time {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.current-date {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.email-notification {
+    background-color: var(--light-surface);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+        border-left: 4px solid var(--brand-blue);
+}
+
+.email-notification p {
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.email-address {
+    font-weight: bold;
+    color: var(--brand-blue);
+}
+
+.dashboard-info-panel {
+    background-color: var(--light-surface);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color);
+}
+
+.info-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.info-panel-header h2 {
+    font-size: 18px;
+    color: var(--text-dark);
+    margin: 0;
+}
+
+.info-panel-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.info-label {
+    font-weight: 600;
+    color: var(--muted-gray);
+    font-size: 14px;
+}
+
+.info-value {
+    color: var(--text-dark);
+    font-size: 14px;
+}
+
+.action-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.action-btn {
+    background: linear-gradient(135deg, var(--brand-blue) 0%, var(--brand-blue-dark) 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px var(--primary-shadow);
+    text-decoration: none;
+    }
+
+.action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px var(--primary-shadow-strong);
+}
+
+.action-btn i {
+    font-size: 24px;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.action-btn span {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.accounts-section {
+    margin-bottom: 25px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+/* Toggle bar (quick help) */
+.toggle-bar {
+    position: fixed; right: 18px; bottom: 18px; z-index:1200; background: linear-gradient(180deg, rgba(var(--brand-blue-rgb),0.12), rgba(var(--brand-blue-rgb),0.06)); color: var(--bg-start); padding: 12px 16px; border-radius: 12px; box-shadow: 0 8px 30px rgba(var(--brand-blue-rgb),0.10); cursor:pointer; font-weight:700;
+}
+.toggle-bar:focus-visible { outline:none; box-shadow: 0 0 0 8px rgba(var(--brand-blue-rgb),0.12), 0 0 0 1px rgba(var(--brand-blue-strong-rgb),0.6); }
+.toggle-content { position: fixed; right: 18px; bottom: 72px; z-index:1199; width:320px; background: linear-gradient(180deg, rgba(var(--admin-bg-rgb),0.98), rgba(6,12,20,0.98)); border-radius:10px; padding:16px; box-shadow:0 12px 40px rgba(0,0,0,0.6); display:none }
+.toggle-content.active { display:block }
+.toggle-btn { background: linear-gradient(135deg, rgba(var(--brand-blue-rgb),0.12), rgba(var(--brand-blue-rgb),0.06)); color: var(--bg-start); border: none; padding:10px 12px; border-radius:8px; cursor:pointer }
+.toggle-btn:focus-visible { outline:none; box-shadow: 0 0 0 6px rgba(var(--brand-blue-rgb),0.12); }
+
+/* Global focus for common links and buttons */
+a:focus-visible, .home-btn:focus-visible, .footer a:focus-visible, .btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 6px rgba(var(--brand-blue-rgb),0.12), 0 0 0 1px rgba(var(--brand-blue-strong-rgb),0.6);
+}
+
+/* Distinct action button colors */
+.btn-transfer { background: var(--neon-accent); color: var(--neon-btn-text); box-shadow:0 10px 30px rgba(var(--neon-accent-rgb),0.10); border-radius:10px }
+.btn-paybill { background: #FFB700; color: #08120A; box-shadow:0 10px 30px rgba(255,183,0,0.10); border-radius:10px }
+.btn-etransfer { background: #6F8CFF; color: #021024; box-shadow:0 10px 30px rgba(80,100,255,0.10); border-radius:10px }
+.btn-invest { background: linear-gradient(180deg, var(--neon-green-strong), var(--neon-green)) !important; color: #ffffff !important; box-shadow:0 10px 30px rgba(var(--neon-green-rgb),0.14); border-radius:10px }
+.btn-settings { background: var(--brand-blue); color: #fff; box-shadow:0 10px 30px rgba(var(--brand-blue-rgb),0.10); border-radius:10px }
+
+.btn-transfer:focus-visible, .btn-paybill:focus-visible, .btn-etransfer:focus-visible, .btn-invest:focus-visible, .btn-settings:focus-visible { box-shadow: 0 0 0 8px rgba(var(--brand-blue-rgb),0.12), 0 0 0 1px rgba(var(--brand-blue-strong-rgb),0.6); outline:none }
+
+.section-header h2 {
+    font-size: 18px;
+    color: var(--text-dark);
+}
+
+.view-all {
+    color: var(--brand-blue);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.view-all:hover {
+    text-decoration: underline;
+}
+
+.account-summary {
+    background: linear-gradient(135deg, var(--brand-blue) 0%, var(--brand-blue-dark) 100%);
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.account-summary p {
+    margin: 0;
+    font-size: 16px;
+}
+
+.account-summary strong {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.account-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 3px var(--black-10);
+    transition: all 0.3s ease;
+}
+
+.account-card:hover {
+    box-shadow: 0 2px 8px var(--black-15);
+    transform: translateY(-1px);
+}
+
+.account-info h3 {
+    font-size: 16px;
+    color: var(--text-dark);
+    margin-bottom: 5px;
+}
+
+.account-info p {
+    font-size: 14px;
+    color: var(--muted-gray);
+    margin: 0;
+}
+
+.account-type-badge {
+    background-color: var(--light-surface);
+    color: var(--brand-blue);
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: bold;
+    margin-left: 8px;
+}
+
+.account-balance {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--brand-blue);
+}
+
+.transaction-history {
+    background-color: var(--light-surface);
+    border-radius: 8px;
+    padding: 15px;
+    border: 1px solid var(--border-color);
+    max-height: 400px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.transaction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.2s ease;
+    border-radius: 4px;
+    margin: 2px 0;
+}
+
+.transaction-item:hover {
+    background-color: var(--hover-bg, rgba(0, 0, 0, 0.03));
+}
+
+.transaction-item:last-child {
+    border-bottom: none;
+}
+
+.transaction-details h4 {
+    font-size: 14px;
+    color: var(--text-dark);
+    margin-bottom: 3px;
+}
+
+.transaction-details p {
+    font-size: 12px;
+    color: var(--muted-gray);
+    margin: 0;
+}
+
+.transaction-amount {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.transaction-amount.positive {
+    color: var(--brand-blue-dark);
+}
+
+.transaction-amount.negative {
+    color: var(--danger);
+}
+
+/* Admin Styles */
+.admin-controls {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.admin-btn {
+    background: linear-gradient(135deg, var(--brand-blue-dark) 0%, var(--brand-blue) 100%);
+    color: white;
+    border: none;
+    padding: 12px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(var(--brand-blue-rgb), 0.2);
+}
+
+.admin-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(var(--brand-blue-rgb), 0.3);
+}
+
+.admin-form {
+    background-color: var(--light-surface);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color);
+    display: none;
+}
+
+.admin-form.active {
+    display: block;
+}
+
+.admin-form h2 {
+    color: var(--brand-blue-dark);
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+.btn-admin {
+    background: linear-gradient(135deg, var(--brand-blue-dark) 0%, var(--brand-blue) 100%);
+    color: white;
+}
+
+.btn-admin:hover {
+    background: linear-gradient(135deg, var(--brand-blue-darker) 0%, var(--brand-blue) 100%);
+}
+
+.user-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.user-item {
+    background-color: var(--card-bg);
+    padding: 15px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.user-info h4 {
+    color: var(--text-dark);
+    margin-bottom: 5px;
+}
+
+.user-info p {
+    color: var(white);
+    font-size: 14px;
+    margin: 0;
+}
+
+.user-actions {
+    display: flex;
+    gap: 5px;
+}
+
+.user-action-btn {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.3s ease;
+}
+
+.activate-btn {
+    background-color: var(--brand-blue-dark);
+    color: white;
+}
+
+.deactivate-btn {
+    background-color: var(--warning);
+    color: var(--text-dark);
+}
+
+.delete-btn {
+    background-color: var(--danger);
+    color: white;
+}
+
+.edit-btn {
+    background-color: var(--brand-blue);
+    color: white;
+}
+
+.user-action-btn:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+
+/* Table Styles */
+.table-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.search-box {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.search-box input {
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 14px;
+    min-width: 200px;
+}
+
+.table-info {
+    color: var(--muted-gray);
+    font-size: 14px;
+}
+
+.user-management-table-container {
+    overflow-x: auto;
+    background-color: rgba(var(--admin-bg-rgb),0.9); /* darker admin surface for contrast */
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.06);
+    margin-bottom: 10px;
+}
+
+.user-management-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1200px;
+}
+
+.user-management-table th,
+.user-management-table td {
+    padding: 12px 8px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.user-management-table th {
+    background-color: var(--card-bg); /* use card token for stronger, consistent contrast */
+    font-weight: 700;
+    color: var(--admin-text);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    text-transform: none;
+}
+
+.user-management-table td {
+    vertical-align: middle;
+    color: rgba(255,255,255,0.92); /* ensure high readability */
+    font-weight: 500;
+}
+
+.user-management-table tr:hover {
+    background-color: rgba(var(--card-bg-rgb), 0.04);
+}
+
+/* Emphasize key columns (username, fullname, email) */
+.user-management-table td:nth-child(2), /* Username */
+.user-management-table td:nth-child(3), /* Full name */
+.user-management-table td:nth-child(4)  /* Email */ {
+    color: var(--admin-text);
+    font-weight: 700;
+}
+
+/* Alternating row stripes */
+.user-management-table tbody tr:nth-child(odd) { background: rgba(255,255,255,0.01); }
+.user-management-table tbody tr:nth-child(even) { background: rgba(255,255,255,0.02); }
+
+/* Focusable row (keyboard navigation) */
+.user-management-table tbody tr { outline: none; }
+.user-management-table tbody tr:focus, .user-management-table tbody tr:focus-within {
+    box-shadow: 0 6px 24px rgba(0,0,0,0.6) inset, 0 0 0 4px rgba(var(--dashboard-accent-rgb),0.12);
+    transform: translateY(-1px);
+}
+
+/* Status chip */
+.status-chip {
+    display: inline-flex; align-items: center; gap:8px; padding:6px 10px; border-radius:999px; font-weight:700; font-size:0.9rem;
+}
+.status-chip .dot { width:10px; height:10px; border-radius:50%; display:inline-block; }
+.status-chip.active { background: rgba(var(--status-active-rgb),0.12); color: rgba(var(--status-active-rgb),1); border: 1px solid rgba(var(--status-active-rgb),0.16); }
+.status-chip.inactive { background: rgba(var(--status-inactive-rgb),0.12); color: rgba(var(--status-inactive-rgb),1); border: 1px solid rgba(var(--status-inactive-rgb),0.12); }
+.status-chip.suspended { background: rgba(var(--status-suspended-rgb),0.12); color: rgba(var(--status-suspended-rgb),1); border: 1px solid rgba(var(--status-suspended-rgb),0.16); }
+
+/* Dot colors driven by semantic variables (improves contrast calculations) */
+.status-chip.active .dot { background: rgb(var(--status-active-rgb)); }
+.status-chip.inactive .dot { background: rgb(var(--status-inactive-rgb)); }
+.status-chip.suspended .dot { background: rgb(var(--status-suspended-rgb)); }
+
+/* Use :focus-visible when available for keyboard outlines */
+.user-management-table tbody tr:focus-visible {
+    outline: 3px solid rgba(var(--dashboard-accent-rgb),0.16);
+    outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+    .user-management-table th, .user-management-table td { padding: 10px 6px; font-size: 13px; }
+}
+
+.scroll-hint {
+    text-align: center;
+    color: var(--muted-gray);
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.profile-image-cell {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--light-surface);
+    border: 2px solid var(--brand-blue);
+}
+
+.profile-image-cell img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-image-cell i {
+    color: var(--muted-gray);
+    font-size: 16px;
+}
+
+/* DateTime Group Styles */
+.datetime-group {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.datetime-group .input-group {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.checkbox-group {
+    margin-bottom: 20px;
+}
+
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: normal;
+    color: var(--muted-gray);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(var(--card-bg-rgb), 0.96) !important;
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    /* Use a non-transparent solid panel color tuned to the dark theme */
+    background-color: var(--bg-start);
+    border-radius: 10px;
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 5px 20px var(--black-30);
+}
+
+.modal-header {
+    background-color: var(--brand-blue);
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.close-modal {
+    background: rgba(var(--neon-accent-rgb), 0.14);
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease;
+}
+
+.close-modal:hover {
+    background-color: var(--white-2);
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.settings-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 20px;
+}
+
+.settings-tabs {
+    display: flex;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    background: var(--bg-end); /* solid dark band for settings header */
+    padding: 8px 12px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.settings-tab {
+    flex: 1;
+    padding: 10px 14px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.78); /* lighter text on dark band */
+    border-bottom: 2px solid transparent;
+    transition: color 200ms ease, border-color 200ms ease, background 200ms ease;
+}
+
+.settings-tab.active {
+    color: var(--neon-btn-text);
+    border-bottom-color: var(--neon-accent);
+    background: rgba(var(--neon-accent-rgb), 0.06);
+    border-radius: 6px;
+}
+
+.settings-tab:hover {
+    color: var(--neon-btn-text);
+}
+
+.settings-content {
+    /* Transition-friendly tab panels: fade + slight upward motion */
+    max-height: 0;
+    opacity: 0;
+    transform: translateY(6px);
+    overflow: hidden;
+    transition: opacity 220ms ease, transform 220ms ease, max-height 260ms ease;
+}
+
+.settings-content.active {
+    max-height: 1200px; /* large enough to fit content */
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Make each settings pane a visible solid surface (remove transparency) */
+#profile-settings, #accounts-settings, #notifications-settings {
+    background: var(--bg-start);
+    border: 1px solid rgba(var(--neon-accent-rgb), 0.06);
+    padding: 18px;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.42);
+    color: var(--text-color);
+}
+
+.settings-content h3 {
+    color: var(--text-dark);
+    margin-bottom: 20px;
+    font-size: 18px;
+}
+
+.account-note {
+    color: var(--muted-gray);
+    font-size: 14px;
+    font-style: italic;
+    margin-top: 10px;
+    padding: 10px;
+    background-color: var(--light-surface);
+    border-radius: 4px;
+    border-left: 4px solid var(--brand-blue);
+}
+
+/* Edit User Modal Styles */
+.edit-user-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--black-50);
+    z-index: 1001;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.edit-user-modal.active {
+    display: flex;
+}
+
+.edit-user-content {
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 5px 20px var(--black-30);
+}
+
+.edit-user-header {
+    background-color: var(--brand-blue-dark);
+    color: var(--primary-end);
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.edit-user-header h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.edit-user-form {
+    padding: 20px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    justify-content: flex-end;
+}
+
+/* Transfer Modal Specific Styles */
+.bank-selection-container {
+    margin-bottom: 20px;
+}
+
+.routing-account-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.validation-feedback {
+    font-size: 12px;
+    margin-top: 5px;
+    padding: 5px 0;
+}
+.validation-feedback.valid {
+    color: var(--brand-blue-dark);
+}
+.validation-feedback.invalid {
+    color: var(--danger);
+}
+
+.code-step-container {
+    display: none;
+    margin-bottom: 20px;
+}
+
+.code-step-container.active {
+    display: block;
+}
+
+.security-step {
+    display: none;
+    margin-bottom: 20px;
+}
+
+.security-step.active {
+    display: block;
+}
+
+.code-input-feedback {
+    font-size: 12px;
+    margin-top: 5px;
+    padding: 5px 0;
+}
+
+.code-input-feedback.error {
+    color: var(--danger);
+}
+
+.code-input-feedback.valid {
+    color: var(--brand-blue-dark);
+}
+
+#transfer-success {
+    text-align: center;
+}
+
+.success-icon {
+    font-size: 48px;
+    color: var(--brand-blue-dark);
+    margin-bottom: 20px;
+}
+
+.transfer-details {
+    background-color: var(--light-surface);
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+    text-align: left;
+}
+
+.transfer-details h4 {
+    color: var(--text-dark);
+    margin-bottom: 10px;
+}
+
+.transfer-details p {
+    margin: 5px 0;
+    color: var(--muted-gray);
+}
+
+/* Styles extracted from exploreproductpage.html */
+/* ...exploreproductpage styles start... */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif}
+body{background:linear-gradient(135deg,var(--bg-start,var(--bg-start)) 0%,var(--bg-end,var(--bg-end)) 100%);color:var(--text-color,var(--text-color));line-height:1.6}
+.header{background:var(--grad-header);color:var(--text-color,var(--text-color));padding:15px 20px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 6px 20px var(--blue-04);position:sticky;top:0;z-index:100}
+.logo-container{display:flex;align-items:center;gap:15px}
+.logo{height:40px;width:auto}
+.logo-text{font-weight:bold;font-size:22px}
+.nav-links{display:flex;gap:25px}
+.nav-links a{color:white;text-decoration:none;font-size:16px;transition:all .3s;padding:5px 10px;border-radius:4px}
+.nav-links a:hover{background-color:var(--white-2)}
+.user-actions{display:flex;gap:15px}
+.user-actions button,.home-btn{background:var(--white-2);border:none;color:white;padding:8px 15px;border-radius:20px;cursor:pointer;transition:all .3s;text-decoration:none;display:flex;align-items:center;gap:5px}
+.user-actions button:hover,.home-btn:hover{background:rgba(var(--white-rgb),.3)}
+.container{max-width:1200px;margin:30px auto;padding:0 20px}
+.page-title{font-size:32px;margin-bottom:10px;color:var(--primary-middle);font-weight:600}
+.subtitle{font-size:18px;margin-bottom:30px;color:var(--muted-gray)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:25px;margin-bottom:40px}
+.service-card{background:linear-gradient(180deg, rgba(var(--brand-blue-rgb),0.02), rgba(var(--admin-bg-rgb),0.92));border-radius:12px;padding:22px;box-shadow:0 10px 34px rgba(var(--brand-blue-rgb),0.06);transition:transform .22s cubic-bezier(.2,.9,.2,1),box-shadow .22s;cursor:pointer;border-left:4px solid rgba(var(--brand-blue-rgb),0.14);display:flex;flex-direction:column;height:100%}
+.service-card{background: var(--bg-start);}
+.service-card:hover{transform:translateY(-6px);box-shadow:0 18px 44px rgba(var(--brand-blue-rgb),0.10)}
+.service-title{font-size:20px;font-weight:700;margin-bottom:12px;color:var(--primary-end);display:flex;align-items:center;gap:14px}
+.service-title i{font-size:28px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:linear-gradient(180deg, rgba(var(--brand-blue-rgb),0.06), rgba(var(--brand-blue-rgb),0.03));box-shadow:0 6px 20px rgba(var(--brand-blue-rgb),0.06)}
+.service-description{font-size:15px;color:var(--muted-gray);line-height:1.6;flex-grow:1}
+.service-footer{margin-top:15px;display:flex;justify-content:space-between;align-items:center}
+.service-badge{background-color:rgba(var(--brand-blue-rgb),0.16);color:var(--brand-blue);padding:8px 14px;border-radius:20px;font-size:13px;font-weight:800;transition:transform .18s ease,box-shadow .18s}
+.service-badge.pulse { animation: pulseBadge 1.6s infinite; }
+.service-arrow{color:var(--brand-blue);font-size:18px;transition:transform .18s ease, color .12s}
+.service-card:hover .service-arrow{ transform: translateX(6px); }
+
+@keyframes pulseBadge{ 0%{ transform: scale(1); box-shadow:0 6px 18px rgba(var(--brand-blue-rgb),0.06)} 50%{ transform: scale(1.04); box-shadow:0 12px 30px rgba(var(--brand-blue-rgb),0.10)} 100%{ transform: scale(1); box-shadow:0 6px 18px rgba(var(--brand-blue-rgb),0.06)} }
+.action-buttons{display:flex;gap:15px;margin-bottom:30px;flex-wrap:wrap}
+.action-button{background:linear-gradient(135deg, rgba(var(--brand-blue-rgb),0.12), rgba(var(--brand-blue-rgb),0.06));color:var(--white);border:none;border-radius:10px;padding:12px 20px;font-size:15px;cursor:pointer;display:flex;align-items:center;gap:10px;transition:transform .15s,box-shadow .15s,background .12s;box-shadow:0 10px 30px rgba(var(--brand-blue-rgb),0.08)}
+ .action-button.secondary{background:transparent;border:1px solid rgba(var(--brand-blue-rgb),0.10);color:var(--white)}
+ .action-button:focus-visible{outline:none;box-shadow:0 0 0 6px rgba(var(--brand-blue-rgb),0.12), 0 0 0 1px rgba(var(--brand-blue-strong-rgb),0.6)}
+ .action-button:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(var(--brand-blue-rgb),0.12)}
+/* ...exploreproductpage styles end... */
+/* Styles extracted from createaccount.html */
+/* ...createaccount styles start... */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif}
+body{background:linear-gradient(135deg,var(--bg-start) 0%,var(--bg-end) 100%);min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px;color:var(--text-color)}
+.container{background:var(--card-bg);border-radius:10px;box-shadow:0 6px 24px var(--blue-03);width:100%;max-width:450px;overflow:hidden;position:relative}
+.register-header{background:var(--grad-header);padding:25px;text-align:center;position:relative}
+.logo-container{display:flex;justify-content:center;align-items:center;margin-bottom:15px}
+.td-logo{width:50px;height:50px;background-color:var(--card-bg);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--accent-dark);font-weight:bold;font-size:22px;margin:0 auto}
+.register-header h1{color:white;font-size:24px;font-weight:500;margin-top:10px}
+.register-form{padding:30px}
+.input-group{margin-bottom:20px;position:relative}
+.input-group label{display:block;margin-bottom:8px;font-weight:600;color:var(--text-dark)}
+.input-group input,.input-group select,.input-group textarea{width:100%;padding:14px 15px;border:1px solid var(--border-color);border-radius:4px;font-size:16px;transition:border-color .3s;padding-right:45px}
+.input-group input:focus,.input-group select:focus,.input-group textarea:focus{border-color:var(--primary-middle);outline:none;box-shadow:0 0 0 6px var(--blue-12)}
+.password-toggle{position:absolute;right:15px;top:42px;cursor:pointer;color:var(--muted);z-index:10;background:none;border:none;font-size:16px}
+.btn{background:linear-gradient(90deg,rgba(79,172,254,.16),var(--blue-08));color:var(--text-dark);border:none;padding:14px;width:100%;border-radius:4px;font-size:16px;font-weight:600;cursor:pointer;transition:background-color .3s,box-shadow .2s;margin-top:10px;margin-bottom:20px;box-shadow:0 8px 20px var(--blue-06)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px var(--blue-08)}
+/* ...createaccount styles end... */
+
+/* Strong focus and visibility styles for modal forms (transfer/login) */
+.modal input:focus,
+.modal select:focus,
+.modal textarea:focus,
+.modal .prominent input:focus,
+.modal .prominent select:focus,
+.modal .prominent textarea:focus {
+    outline: none; /* remove default */
+    box-shadow: 0 0 0 4px rgba(var(--brand-blue-rgb), 0.14), 0 6px 24px rgba(var(--brand-blue-rgb), 0.18), inset 0 0 0 1px rgba(var(--white-rgb), 0.06);
+    border-color: var(--brand-blue);
+    background-color: rgba(var(--white-rgb), 0.02);
+}
+
+/* More visible focus ring for keyboard users */
+.modal :focus-visible {
+    box-shadow: 0 0 0 6px rgba(var(--brand-blue-rgb), 0.18), 0 12px 40px rgba(var(--brand-blue-rgb), 0.12);
+    border-color: var(--brand-blue);
+}
+
+/* Stronger placeholder contrast inside modals */
+.modal ::placeholder,
+.modal .prominent ::placeholder {
+    color: var(--placeholder);
+    opacity: 1; /* ensure visibility across browsers */
+}
+
+/* Make help / field-help text more prominent during transfer */
+.modal .field-help,
+.modal .input-group .field-help {
+    color: var(--muted-gray);
+    font-size: 0.95rem;
+}
+
+/* When the transfer modal is open, subtly highlight login username/password helpers */
+body.transfer-open .login-form .input-group label,
+body.transfer-open .login-form .field-help {
+    color: var(--white-06);
+}
+
+/* Keep login inputs visually consistent even when a transfer modal is open */
+body.transfer-open .login-form .input-group input {
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.28), 0 6px 20px rgba(var(--brand-blue-rgb), 0.08);
+    border-color: rgba(0,0,0,0.28);
+    /* do not change background or text color here */
+    background: var(--input-surface);
+    color: #ffffff;
+}
+
+/* Stronger emphasis: larger glow and border for transfer modal and related login fields */
+body.transfer-open .login-form .input-group label,
+body.transfer-open .login-form .field-help {
+    color: var(--white);
+}
+
+/* Emphasize the transfer modal content itself */
+body.transfer-open #transfer-modal .modal-content {
+    /* make transfer card visually solid and prominent */
+    background: linear-gradient(180deg, var(--bg-start), var(--bg-start));
+    background-color: var(--bg-start);
+    border: 1px solid rgba(var(--neon-accent-rgb), 0.12);
+    box-shadow: 0 30px 80px rgba(var(--neon-accent-rgb), 0.18), 0 0 0 12px rgba(var(--neon-accent-rgb), 0.06);
+    transform: translateZ(0); /* force layer for better blur rendering */
+}
+
+/* When any transaction/modal that should dim the background is open, remove transparency
+   from the overlay and use a solid dark backdrop so content behind is not visible. */
+body.transfer-open .modal {
+    /* use the solid card background as the overlay so it reads as a clear, dark layer */
+    background-color: rgba(var(--card-bg-rgb), 0.96) !important;
+}
+
+/* Make modal panel surfaces fully solid when the transaction overlay is active so
+   the dropdown/modal feels prominent and not glassy/transparent. */
+body.transfer-open .modal .modal-content {
+    background: var(--card-bg) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255,255,255,0.04) !important;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 0 12px rgba(var(--neon-accent-rgb), 0.04) !important;
+}
+
+/* Make transfer modal slightly wider so select lists (countries) are easier to read */
+body.transfer-open #transfer-modal .modal-content {
+    max-width: 720px; /* larger modal to provide space for long select lists */
+    padding: 20px 22px;
+}
+
+/* Lighten input/select surfaces inside transfer modal for improved readability */
+#transfer-modal .input-group input,
+#transfer-modal .input-group select,
+#transfer-modal .input-group textarea {
+    /* lighter, more visible input surface */
+    background: linear-gradient(180deg, rgba(var(--neon-accent-rgb), 0.20), rgba(var(--neon-accent-rgb), 0.14));
+    border: 1px solid rgba(var(--neon-accent-rgb), 0.22);
+    color: var(--text-color);
+    padding: 14px 16px;
+    border-radius: 10px;
+    width: 100%;
+    font-size: 17px;
+}
+
+/* Make the select particularly spacious and legible */
+#transfer-modal .input-group label { display:block; margin-bottom:8px; font-weight:700; }
+#transfer-modal .input-group select { min-height:46px; appearance:auto; }
+
+/* Make bank selection area wider and ensure it shows when populated */
+#bank-selection-container { display:block; width:100%; }
+
+/* Make the Select Country row slightly wider and more prominent by separating label from control on larger screens */
+@media (min-width: 720px) {
+    #transfer-form-container .input-group { display:flex; gap:18px; align-items:flex-start; }
+    #transfer-form-container .input-group label { width: 180px; margin: 6px 0 0; flex: 0 0 auto; }
+    #transfer-form-container .input-group select,
+    #transfer-form-container .input-group input { flex: 1 1 auto; }
+}
+
+@media (max-width: 719px) {
+    #transfer-form-container .input-group { display:block; }
+}
+
+/* Apply the same wider label/control layout to other transaction modals */
+@media (min-width: 720px) {
+    #pay-bills-modal .input-group,
+    #etransfer-modal .input-group,
+    #invest-modal .input-group { display:flex; gap:18px; align-items:flex-start; }
+    #pay-bills-modal .input-group label,
+    #etransfer-modal .input-group label,
+    #invest-modal .input-group label { width: 180px; margin: 6px 0 0; flex: 0 0 auto; }
+    #pay-bills-modal .input-group select,
+    #pay-bills-modal .input-group input,
+    #etransfer-modal .input-group select,
+    #etransfer-modal .input-group input,
+    #invest-modal .input-group select,
+    #invest-modal .input-group input { flex: 1 1 auto; }
+}
+
+/* Apply the same lighter input surface to Pay Bill, e-Transfer, Invest modals */
+.modal#pay-bills-modal .input-group input,
+.modal#pay-bills-modal .input-group select,
+.modal#etransfer-modal .input-group input,
+.modal#etransfer-modal .input-group select,
+.modal#invest-modal .input-group input,
+.modal#invest-modal .input-group select {
+    background: linear-gradient(180deg, rgba(var(--neon-accent-rgb), 0.10), rgba(var(--neon-accent-rgb), 0.06));
+    border: 1px solid rgba(var(--neon-accent-rgb), 0.12);
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: var(--text-color);
+}
+
+/* Slightly increase the font-size of the country select options for readability */
+.modal#transfer-modal select option {
+    font-size: 15px;
+    padding: 8px 10px;
+}
+
+/* Explicit solid styles for transfer modal action buttons */
+#initiate-transfer-btn,
+#verify-nrc-btn,
+#verify-swift-btn,
+#verify-imf-btn,
+#close-success,
+#pay-bill-btn,
+#send-etransfer-btn,
+#make-investment-btn {
+    background: var(--neon-accent);
+    color: var(--neon-btn-text);
+    border: none;
+    padding: 12px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(var(--neon-accent-rgb), 0.12);
+}
+
+#initiate-transfer-btn:hover,
+#verify-nrc-btn:hover,
+#verify-swift-btn:hover,
+#verify-imf-btn:hover,
+#close-success:hover,
+#pay-bill-btn:hover,
+#send-etransfer-btn:hover,
+#make-investment-btn:hover {
+    background: var(--neon-accent-dark);
+    transform: translateY(0);
+}
+
+#initiate-transfer-btn:active,
+#verify-nrc-btn:active,
+#verify-swift-btn:active,
+#verify-imf-btn:active,
+#close-success:active,
+#pay-bill-btn:active,
+#send-etransfer-btn:active,
+#make-investment-btn:active {
+    background: var(--neon-accent-dark);
+}
+
+/* Settings modal background to visually separate settings area */
+#settings-modal .modal-content {
+    /* Make the modal surface visually solid for clarity (no translucency) */
+    background-color: var(--bg-start);
+    background-image: none;
+    border: 1px solid rgba(var(--neon-accent-rgb), 0.06);
+    /* stronger neon outer glow and depth */
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 56px rgba(var(--neon-accent-rgb),0.28), inset 0 1px 0 rgba(255,255,255,0.02);
+    color: var(--text-color);
+    transform: translateZ(0); /* promote to its own layer for smoother glow */
+}
+
+/* Make dropdowns/selects inside settings more visible with a neon-tinted surface */
+.settings-content select,
+.settings-content .input-group select,
+.settings-content select option {
+    background: rgba(var(--neon-accent-rgb),0.18);
+    color: var(--text-color);
+    border: 1px solid rgba(0,0,0,0.28);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+}
+
+/* Subtle divider between settings tabs */
+.settings-tabs { display:flex; gap:8px; align-items:center; }
+.settings-tab { padding:8px 12px; cursor:pointer; }
+.settings-tab:not(:last-child) { border-right: 1px solid rgba(255,255,255,0.08); margin-right:8px; padding-right:12px; }
+
+/* Make active tab stand out slightly more */
+.settings-tab.active { background: rgba(var(--neon-accent-rgb),0.06); border-radius:6px; }
+
+/* Focus ring and focus-visible inside the settings modal to aid keyboard users */
+#settings-modal .modal-content :focus-visible {
+    outline: 2px solid rgba(var(--neon-accent-rgb),0.36);
+    box-shadow: 0 0 0 6px rgba(var(--neon-accent-rgb),0.08);
+    border-radius: 6px;
+}
+
+/* Header band for settings modal */
+#settings-modal .modal-header {
+    background: rgba(0,0,0,0.10); /* subtle dark band to separate title */
+    padding: 14px 18px;
+    border-bottom: 1px solid rgba(var(--neon-accent-rgb),0.04);
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+#settings-modal .modal-header h2 { margin:0; color: var(--text-color); font-size:1.15rem; }
+
+/* Remove subtle translucency from various UI surfaces in the dashboard to make them solid */
+.dashboard-info-panel, .account-card, .contactus-container .contact-container, .find-locations-container .map-controls {
+    background: var(--bg-start);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.48);
+    border: 1px solid rgba(255,255,255,0.02);
+}
+
+/* Map control buttons active state: prefer solid accent rather than gradient */
+.find-locations-container .map-btn.active {
+    background: var(--dashboard-accent);
+    color: var(--bg-start);
+    box-shadow: 0 10px 26px rgba(var(--brand-blue-rgb),0.10);
+}
+
+/* Total balance prominent solid background */
+#total-balance {
+    display: inline-block;
+    background: var(--neon-accent);
+    color: var(--neon-btn-text);
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-weight: 800;
+    box-shadow: 0 8px 28px rgba(var(--neon-accent-rgb), 0.12);
+}
+
+/* Make focus states inside the transfer modal extra prominent */
+body.transfer-open #transfer-modal :focus,
+body.transfer-open #transfer-modal :focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 10px rgba(var(--brand-blue-rgb), 0.22), 0 24px 80px rgba(var(--brand-blue-rgb), 0.20);
+    border: 2px solid rgba(var(--brand-blue-rgb), 0.36);
+}
+
+/* Slightly increase input emphasis when transfer modal is open */
+body.transfer-open .login-form .input-group input {
+    box-shadow: 0 10px 34px rgba(var(--brand-blue-rgb), 0.16);
+    border: 2px solid rgba(var(--brand-blue-rgb), 0.28);
+}
+
+/* Footer Styles */
+.footer {
+    background-color: var(--card-bg);
+    padding: 20px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--border-color);
+}
+
+.footer-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    cursor: pointer;
+    flex: 1;
+    min-width: 80px;
+    max-width: 100px;
+    transition: transform 0.3s ease;
+}
+
+.footer-icon:hover {
+    transform: translateY(-5px);
+}
+
+.icon-circle {
+    width: 50px;
+    height: 50px;
+    background-color: var(--card-bg);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 8px;
+    box-shadow: 0 2px 5px var(--black-10);
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.footer-icon:hover .icon-circle {
+    box-shadow: 0 4px 8px var(--black-15);
+    background-color: var(--light-surface);
+}
+
+.icon-circle i {
+    color: var(--brand-blue);
+    font-size: 18px;
+}
+
+.footer-text {
+    color: var(--text-dark);
+    font-size: 12px;
+    font-weight: 500;
+    text-align: center;
+    line-height: 1.2;
+}
+
+/* Notification System */
+.notification-toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: var(--brand-blue);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px var(--black-15);
+    z-index: 10000;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    max-width: 350px;
+    min-width: 300px;
+    opacity: 0;
+    transform: translateX(100%);
+    transition: all 0.3s ease;
+}
+
+.notification-toast.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.notification-toast.error {
+    background-color: var(--danger);
+}
+
+.notification-toast.warning {
+    background-color: var(--warning);
+    color: var(--text-dark);
+}
+
+.notification-toast.success {
+    background-color: var(--brand-blue-dark);
+}
+
+.notification-icon {
+    font-size: 20px;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.notification-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.notification-title {
+    font-weight: 600;
+    margin-bottom: 4px;
+    font-size: 14px;
+}
+
+.notification-message {
+    font-size: 13px;
+    line-height: 1.4;
+    opacity: 0.95;
+}
+
+.notification-close {
+    background: none;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 0;
+    margin-left: 8px;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+    flex-shrink: 0;
+}
+
+.notification-close:hover {
+    opacity: 1;
+}
+
+/* User Management Enhancement - Auto-update styles */
+.user-config-file {
+    background-color: var(--light-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.user-config-file h3 {
+    color: var(--brand-blue-dark);
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.user-config-file pre {
+    background-color: var(--surface);
+    color: var(--text-color);
+    padding: 15px;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.config-update-indicator {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background-color: var(--brand-blue-dark);
+    border-radius: 50%;
+    margin-right: 8px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        max-width: 100%;
+    }
+
+    .landing-buttons {
+        gap: 12px;
+    }
+
+    .btn {
+        padding: 14px 18px;
+        font-size: 15px;
+    }
+
+    .st-logo-large {
+        width: 70px;
+        height: 70px;
+        font-size: 32px;
+    }
+
+    .landing-title {
+        font-size: 24px;
+    }
+
+    .landing-content {
+        padding: 30px 20px 20px;
+    }
+
+    .login-form, .register-form {
+        padding: 25px 20px 20px;
+    }
+
+    .dashboard-content, .admin-dashboard-content {
+        padding: 15px;
+    }
+
+    .admin-controls {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .action-buttons {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .action-btn {
+        padding: 16px;
+    }
+
+    .info-panel-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+
+    .datetime-group {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .datetime-group .input-group {
+        margin-bottom: 20px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .table-controls {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .search-box input {
+        min-width: 100%;
+    }
+
+    .modal-content, .edit-user-content {
+        margin: 10px;
+        width: calc(100% - 20px);
+        max-width: none;
+    }
+
+    .notification-toast {
+        bottom: 10px;
+        right: 10px;
+        left: 10px;
+        max-width: none;
+        min-width: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .landing-features {
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+    }
+
+    .feature-item {
+        width: 100px;
+    }
+
+    .footer {
+        padding: 15px 10px;
+        gap: 5px;
+    }
+
+    .footer-icon {
+        min-width: 60px;
+        max-width: 80px;
+    }
+
+    .icon-circle {
+        width: 40px;
+        height: 40px;
+    }
+
+    .icon-circle i {
+        font-size: 16px;
+    }
+
+    .footer-text {
+        font-size: 10px;
+    }
+
+    .input-group input, .input-group select, .input-group textarea {
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+
+    .st-logo {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+
+    .login-header h1, .register-header h1, .dashboard-header h1, .admin-dashboard-header h1 {
+        font-size: 20px;
+    }
+}
+
+/* Focus states for accessibility */
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 3px solid var(--brand-blue);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px var(--glow);
+}
+
+/* Print styles */
+@media print {
+    .footer,
+    .back-btn,
+    .logout-btn,
+    .modal {
+        display: none !important;
+    }
+    
+    body {
+        background: white !important;
+    }
+    
+    .screen {
+        box-shadow: none !important;
+    border: 1px solid var(--border-color);
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .btn-primary {
+    border: 2px solid var(--primary-end);
+    }
+    
+    .action-btn {
+    border: 2px solid var(--primary-end);
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ===== Dark shining blue theme overrides (centralized) ===== */
+:root {
+    --_override: 1;
+}
+
+/* Additional centralized rgb tokens for overrides */
+:root {
+    --white-rgb: 255,255,255;
+    --bg-dark-rgb: 6,18,36;
+    --primary-shine-rgb: 79,172,254;
+}
+
+body .screen, .container .screen {
+    background: var(--card-bg) !important;
+    color: var(--text-color) !important;
+}
+
+.dashboard-info-panel, .account-card, .admin-form, .modal-content, .image-preview {
+    background: var(--white-02) !important;
+    border: 1px solid rgba(255,255,255,0.04) !important;
+}
+
+.landing-header, .login-header, .register-header, .dashboard-header, .admin-dashboard-header {
+    background: linear-gradient(90deg, rgba(var(--primary-shine-rgb), 0.18), var(--blue-08)) !important;
+    color: var(--text-color) !important;
+}
+
+.feature-item i, .btn-secondary, .st-logo, .st-logo-large {
+    box-shadow: 0 6px 20px var(--glow) !important;
+}
+
+a, .signup-section a, .login-section a, .forgot-password a {
+    color: var(--primary-middle) !important;
+}
+
+button, .btn, .admin-btn, .upload-btn {
+    transition: box-shadow .25s ease, transform .12s ease;
+}
+
+:focus, .btn:focus, input:focus, select:focus, textarea:focus {
+    outline: none !important;
+    box-shadow: 0 0 0 6px var(--glow) !important;
+}
+
+.st-logo img, .st-logo-large img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+}
+
+.btn-primary {
+    box-shadow: 0 10px 28px var(--blue-12) !important;
+}
+
+/* End overrides */
+
+/* Targeted persistent action styles (dashboard action buttons only) */
+.dashboard-action,
+.action-btn,
+.persistent-action,
+button.persistent-action {
+    background: var(--neon-accent);
+    color: var(--neon-btn-text);
+    border: none;
+    box-shadow: 0 10px 30px rgba(var(--neon-accent-rgb), 0.12);
+}
+
+.dashboard-action:hover,
+.action-btn:hover,
+.persistent-action:hover,
+button.persistent-action:hover {
+    background: var(--neon-accent-dark);
+    transform: translateY(0);
+}
+
+.dashboard-action:active,
+.action-btn:active,
+.persistent-action:active,
+button.persistent-action:active {
+    background: var(--neon-accent-dark);
+}
+
+/* Force a solid site background color per user request. This is an authoritative
+   override so pages with local/background-image rules will still display
+   the requested brand blue (#2f52a4). */
+html, body {
+    background: #2f52a4 !important;
+    background-image: none !important;
+    min-height: 100vh;
+}
+
+/* Also ensure body-centered layouts still inherit readable text color */
+body { color: var(--text-color) !important; }

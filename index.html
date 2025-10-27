@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureTrust Digital Banking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assets/css/profile-button.css">
+    <link rel="stylesheet" href="assets/css/custom-profile.css">
+    <link rel="stylesheet" href="assets/css/admin-profile.css">
+    
+</head>
+<body>
+    <div class="container">
+        <!-- Landing Page Screen -->
+        <div class="screen active" id="landing-screen">
+            <div class="landing-header">
+                <div class="logo-container">
+                    <div class="st-logo-large"><img src="assets/images/st.png" alt="SecureTrust Digital Bank Logo"></div>
+                </div>
+
+                <!-- Confirm Modal (for delete/activate/deactivate actions) -->
+                <div class="modal confirm-modal" id="confirm-modal" role="dialog" aria-modal="true" aria-hidden="true" style="display:none;">
+                    <div class="modal-content small">
+                        <button class="close-modal" aria-label="Close confirm modal"><i class="fas fa-times"></i></button>
+                        <h3 id="confirm-modal-title">Confirm Action</h3>
+                        <p id="confirm-modal-message">Are you sure you want to perform this action?</p>
+                        <div class="confirm-actions">
+                            <button class="btn btn-secondary" id="confirm-cancel">Cancel</button>
+                            <button class="btn btn-primary" id="confirm-ok">Yes, Continue</button>
+                        </div>
+                    </div>
+                </div>
+                <h1 class="landing-title">Welcome to SecureTrust Digital Banking</h1>
+                <p class="landing-subtitle">Your trusted partner in digital financial services. At SecureTrust, we provide you with trusted financial solutions, 24/7 secure access, and personalized services designed to help you save, grow, and achieve your goals. Whether it’s managing everyday finances, building wealth, or supporting your business, we’ve got you covered</p>
+            </div>
+
+            <div class="landing-content">
+                <div class="landing-buttons">
+                    <!-- Solid Neon Green CTA (replaces previous gradient Get Started) -->
+                    <button class="btn btn-primary landing-action permanent-highlight" id="get-started-btn">
+                        <i class="fas fa-user-plus"></i>
+                        Get Started
+                    </button>
+                    <button class="btn btn-secondary landing-action" id="landing-login-btn">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Login
+                    </button>
+                </div>
+
+                <div class="landing-features">
+                    <div class="feature-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Secure Banking</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>Mobile Access</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-clock"></i>
+                        <span>24/7 Service</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer with Circular Icons -->
+            <div class="footer">
+                <div class="footer-icon" id="footer-find-locations">
+                    <div class="icon-circle">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <span class="footer-text">Find Locations</span>
+                </div>
+
+                <div class="footer-icon" id="footer-contact-us">
+                    <div class="icon-circle">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <span class="footer-text">Contact Us</span>
+                </div>
+
+                <div class="footer-icon" id="footer-explore-products">
+                    <div class="icon-circle">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <span class="footer-text">Explore Products</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Screen -->
+        <div class="screen" id="login-screen">
+            <div class="login-header">
+                <button class="back-btn" id="back-to-landing">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <div class="logo-container">
+                    <div class="st-logo"><img src="assets/images/st.png" alt="SecureTrust Digital Bank Logo"></div>
+                </div>
+                <h1 id="greeting">Good evening</h1>
+            </div>
+
+            <div class="login-form prominent">
+                <div class="success-message" id="login-success-message">
+                    Account created successfully! You can now log in.
+                </div>
+
+                <div class="error-message" id="login-error-message">
+                    <!-- Error message will be dynamically set -->
+                </div>
+
+                <div class="input-group">
+                    <label for="username">Username or Access Card</label>
+                        <div class="input-with-tooltip input-with-icon">
+                            <span class="input-icon" aria-hidden="true"><i class="fas fa-user"></i></span>
+                            <input type="text" id="username" class="permanent-input" placeholder="Enter your username or access card number" aria-label="Username or Access Card" autocomplete="username" aria-describedby="username-help username-hint access-tooltip-desc">
+                            <div class="access-tooltip" role="status" aria-hidden="true" id="access-tooltip-desc">Tip: you can enter either your username or the 16-digit access card number. The access card is printed on your physical card.</div>
+                        </div>
+                    <div class="field-help" id="username-help">Visible at transfer: use your full username or the access card number. Make sure to confirm before submitting.</div>
+                    <div id="username-hint" class="visually-hidden">Enter your SecureTrust username or the 16-digit access card number.</div>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <div class="password-input-container">
+                        <div class="input-with-icon">
+                            <span class="input-icon" aria-hidden="true"><i class="fas fa-lock"></i></span>
+                            <input type="password" id="password" class="permanent-input" placeholder="Enter your password" aria-label="Password" autocomplete="current-password" aria-describedby="password-help password-hint">
+                        </div>
+                        <button type="button" class="password-toggle" id="password-toggle">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="field-help" id="password-help">Your password should be kept private. Use the eye toggle to confirm your entry.</div>
+                    <div id="password-hint" class="visually-hidden">Your password must be at least 8 characters long. Keep it private.</div>
+                </div>
+
+                <div class="forgot-password">
+                    <a href="#" id="forgot-password-link" class="permanent-link link-neon-green" aria-describedby="forgot-hint"><strong>Forgot password?</strong></a>
+                    <div id="forgot-hint" class="visually-hidden">Opens the password reset screen so you can recover access to your account.</div>
+                </div>
+
+                <div class="remember-me">
+                    <input type="checkbox" id="remember" checked aria-label="Remember me">
+                    <label for="remember">Remember me</label>
+                </div>
+
+                <button class="btn persistent-action" id="login-btn">Log In</button>
+
+                <div class="signup-section">
+                    <p>New to SecureTrust or digital banking? <a id="show-register" class="bold permanent-link link-neon-green">Get started</a></p>
+                </div>
+            </div>
+
+            <!-- Footer with Circular Icons -->
+            <div class="footer">
+                <div class="footer-icon">
+                    <div class="icon-circle">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <span class="footer-text">Find Locations</span>
+                </div>
+
+                <div class="footer-icon">
+                    <div class="icon-circle">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <span class="footer-text">Contact Us</span>
+                </div>
+
+                <div class="footer-icon">
+                    <div class="icon-circle">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <span class="footer-text">Explore Products</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Forgot Password Screen -->
+        <div class="screen" id="forgot-password-screen">
+            <div class="login-header">
+                <button class="back-btn" id="back-to-login">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <div class="logo-container">
+                    <div class="st-logo"><img src="assets/images/st.png" alt="SecureTrust Digital Bank Logo"></div>
+                </div>
+                <h1>Reset Password</h1>
+            </div>
+
+            <div class="login-form">
+                <div class="success-message" id="forgot-password-success-message">
+                    <!-- Success message will be dynamically set -->
+                </div>
+
+                <div class="error-message" id="forgot-password-error-message">
+                    <!-- Error message will be dynamically set -->
+                </div>
+
+                <p class="forgot-password-description">
+                    Enter your username or email address and we'll help you reset your password.
+                </p>
+
+                <div class="input-group">
+                    <label for="forgot-username">Username or Email</label>
+                    <input type="text" id="forgot-username" placeholder="Enter your username or email" aria-label="Username or Email">
+                </div>
+
+                <button class="btn persistent-action" id="reset-password-btn">Send Reset Instructions</button>
+
+                <div class="login-section">
+                    <p>Remember your password? <a id="back-to-login-link">Back to Login</a></p>
+                </div>
+            </div>
+
+            <!-- Footer with Circular Icons -->
+            <div class="footer">
+                <div class="footer-icon">
+                    <div class="icon-circle">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <span class="footer-text">Find Locations</span>
+                </div>
+
+                <div class="footer-icon">
+                    <div class="icon-circle">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <span class="footer-text">Contact Us</span>
+                </div>
+
+                <div class="footer-icon">
+                    <div class="icon-circle">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <span class="footer-text">Explore Products</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Registration Screen -->
+        <div class="screen" id="register-screen">
+            <div class="register-header">
+                <button class="back-btn" id="back-to-landing-from-register">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <div class="logo-container">
+                    <div class="st-logo"><img src="assets/images/st.png" alt="SecureTrust Digital Bank Logo"></div>
+                </div>
+                <h1>Create Account</h1>
+            </div>
+
+            <div class="register-form">
+                <div class="error-message" id="register-error-message">
+                    Please fill all fields correctly.
+                </div>
+
+                <!-- Profile Image Upload -->
+                <div class="image-upload-container">
+                    <label class="image-upload-label">Profile Image</label>
+                    <input type="file" id="profile-image" accept="image/*" style="display: none;" aria-label="Profile image">
+                    <button type="button" class="upload-btn" id="upload-profile-btn">
+                        <i class="fas fa-upload"></i> Upload Profile Image
+                    </button>
+                    <div class="image-preview" id="image-preview">
+                        <div class="image-preview-placeholder">
+                            <i class="fas fa-user"></i>
+                            <span>No image selected</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="fullname">Full Name</label>
+                    <input type="text" id="fullname" placeholder="Enter your full name" required aria-label="Full name">
+                </div>
+
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email" required aria-label="Email address">
+                </div>
+
+                <div class="input-group">
+                    <label for="phone">Mobile Number</label>
+                    <input type="tel" id="phone" placeholder="Enter your mobile number" required aria-label="Mobile number">
+                </div>
+
+                <div class="input-group">
+                    <label for="new-username">Choose Username</label>
+                    <input type="text" id="new-username" placeholder="Choose a username" required aria-label="Username">
+                </div>
+
+                <div class="input-group">
+                    <label for="account-type">Account Type</label>
+                    <select id="account-type" required aria-label="Account type">
+                        <option value="">Select Account Type</option>
+                        <option value="savings">Savings Account</option>
+                        <option value="checking">Checking Account</option>
+                        <option value="business-savings">Business Savings Account</option>
+                        <option value="business-checking">Business Checking Account</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="new-password">Create Password</label>
+                    <div class="password-input-container">
+                        <input type="password" id="new-password" placeholder="Create a password" required aria-label="New password">
+                        <button type="button" class="password-toggle" id="new-password-toggle">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <div class="password-input-container">
+                        <input type="password" id="confirm-password" placeholder="Confirm your password" required aria-label="Confirm password">
+                        <button type="button" class="password-toggle" id="confirm-password-toggle">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button class="btn persistent-action" id="register-btn">Create Account</button>
+
+                <div class="login-section">
+                    <p>Already have an account? <a id="show-login">Log In</a></p>
+                </div>
+            </div>
+
+            <!-- Footer for Registration Screen -->
+            <div class="footer">
+                <div class="footer-icon">
+                    <div class="icon-circle">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <span class="footer-text">Find Locations</span>
+                </div>
+
+                <div class="footer-icon">
+                    <div class="icon-circle">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <span class="footer-text">Contact Us</span>
+                </div>
+
+                <div class="footer-icon">
+                    <div class="icon-circle">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <span class="footer-text">Explore Products</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Dashboard Screen -->
+        <div class="screen" id="dashboard-screen">
+            <div class="dashboard-header">
+                <button class="logout-btn" id="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+                <div class="logo-container">
+                    <div class="st-logo"><img src="assets/images/st.png" alt="SecureTrust Digital Bank Logo"></div>
+                </div>
+                <h1>Welcome, <span id="user-name"></span></h1>
+            </div>
+
+            <div class="dashboard-content">
+                <!-- Profile Image Display -->
+                <div class="profile-image-container">
+                    <div class="profile-image-display" id="user-profile-image">
+                        <div class="profile-image-placeholder">
+                            <i class="fas fa-user"></i>
+                            <span>No profile image</span>
+                        </div>
+                    </div>
+                    <button class="upload-btn" id="change-profile-btn">
+                        <i class="fas fa-camera"></i> Change Profile Image
+                    </button>
+                </div>
+
+                <!-- Time and Date Display -->
+                <div class="time-date-display">
+                    <div class="current-time" id="current-time">12:00 PM</div>
+                    <div class="current-date" id="current-date">Monday, January 1, 2023</div>
+                </div>
+
+                <div class="email-notification" id="email-notification">
+                    <p><strong>Account Confirmation Email Sent</strong></p>
+                    <p>We've sent a confirmation email to: <span class="email-address" id="user-email"></span></p>
+                    <p>Please check your inbox to verify your account.</p>
+                </div>
+
+                <!-- Support Contact Info -->
+                <div class="dashboard-info-panel" style="margin-bottom: 20px;">
+                    <div class="info-panel-header">
+                        <h2><i class="fas fa-headset"></i> Support Contact</h2>
+                    </div>
+                    <div class="info-panel-content">
+                        <div class="info-item">
+                            <span class="info-label">Email Support</span>
+                            <span class="info-value"><a href="mailto:securetrustbank@msgsfeed.com" style="color: #00A3FF; text-decoration: none;">securetrustbank@msgsfeed.com</a></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Response Time</span>
+                            <span class="info-value">Within 24 hours</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Info Panel -->
+                <div class="dashboard-info-panel">
+                    <div class="info-panel-header">
+                        <h2>Account Information</h2>
+                        <button class="btn btn-settings persistent-action" id="settings-btn">
+                            <i class="fas fa-cog"></i> Settings
+                        </button>
+                    </div>
+                    <div class="info-panel-content">
+                        <div class="info-item">
+                            <span class="info-label">Email</span>
+                            <span class="info-value" id="dashboard-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="6c191f091e2c09140d011c0009420f0301">[email&#160;protected]</a></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Mobile Number</span>
+                            <span class="info-value" id="dashboard-mobile">+1 (555) 123-4567</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">NRC Code</span>
+                            <span class="info-value" id="dashboard-nrc">NRC-123456</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">SWIFT Code</span>
+                            <span class="info-value" id="dashboard-swift">Not assigned</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">IMF Code</span>
+                            <span class="info-value" id="dashboard-imf">IMF-789012</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="action-btn dashboard-action btn-transfer" id="transfer-btn" aria-label="Transfer funds">
+                        <i class="fas fa-exchange-alt" aria-hidden="true"></i>
+                        <span>Transfer</span>
+                    </button>
+                    <button class="action-btn dashboard-action btn-paybill" id="pay-bills-btn" aria-label="Pay bills">
+                        <i class="fas fa-file-invoice-dollar" aria-hidden="true"></i>
+                        <span>Pay Bills</span>
+                    </button>
+                    <button class="action-btn dashboard-action btn-etransfer" id="etransfer-btn" aria-label="Send e-Transfer">
+                        <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                        <span>e-Transfer</span>
+                    </button>
+                    <button class="action-btn dashboard-action btn-invest" id="invest-btn" aria-label="Invest">
+                        <i class="fas fa-chart-line" aria-hidden="true"></i>
+                        <span>Invest</span>
+                    </button>
+                </div>
+
+                <!-- My Accounts Section -->
+                <div class="accounts-section">
+                    <div class="section-header">
+                        <h2>My Accounts</h2>
+                        <a class="view-all" id="view-all-accounts">View All</a>
+                    </div>
+
+                    <!-- Total Balance with blue background -->
+                    <div class="account-summary">
+                        <p>Total Balance: <strong id="total-balance">$0.00</strong></p>
+                    </div>
+
+                    <div class="account-card">
+                        <div class="account-info">
+                            <h3>Primary Account <span id="primary-account-type" class="account-type-badge"></span></h3>
+                            <p id="primary-account-display">•• 0000</p>
+                        </div>
+                        <div class="account-balance" id="primary-balance">$0.00</div>
+                    </div>
+
+                    <div class="account-card">
+                        <div class="account-info">
+                            <h3>High Interest Savings</h3>
+                            <p id="savings-account-display">•• 0000</p>
+                        </div>
+                        <div class="account-balance" id="savings-balance">$0.00</div>
+                    </div>
+
+                    <div class="account-card">
+                        <div class="account-info">
+                            <h3>USD Account</h3>
+                            <p id="usd-account-display">•• 0000</p>
+                        </div>
+                        <div class="account-balance" id="usd-balance">$0.00</div>
+                    </div>
+                </div>
+
+                <!-- Transaction History -->
+                <div class="accounts-section">
+                    <div class="section-header">
+                        <h2>Recent Transactions</h2>
+                        <a class="view-all" id="view-all-transactions">View All</a>
+                    </div>
+
+                    <div class="transaction-history" id="transaction-history">
+                        <!-- Transactions will be displayed here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer for Dashboard Screen -->
+            <div class="footer">
+                <div class="footer-icon">
+                    <div class="icon-circle">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <span class="footer-text">Find Locations</span>
+                </div>
+
+                <div class="footer-icon">
+                    <div class="icon-circle">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <span class="footer-text">Contact Support</span>
+                    <span class="support-email" style="font-size: 12px; color: #00A3FF;">securetrustbank@msgsfeed.com</span>
+                </div>
+
+                <div class="footer-icon">
+                    <div class="icon-circle">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <span class="footer-text">Explore Products</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div class="modal settings-card" id="settings-modal">
+            <div class="modal-content settings-card">
+                <div class="modal-header">
+                    <h2>Account Settings</h2>
+                    <button class="close-modal" id="close-settings-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="settings-tabs">
+                        <button class="settings-tab active" data-tab="profile">Profile</button>
+                        <button class="settings-tab" data-tab="accounts">Account Numbers</button>
+                        <button class="settings-tab" data-tab="notifications">Notifications</button>
+                    </div>
+
+                    <!-- Profile Settings -->
+                    <div class="settings-content active" id="profile-settings">
+                        <h3>Profile Information</h3>
+                        <div class="input-group">
+                            <label for="settings-fullname">Full Name</label>
+                            <input type="text" id="settings-fullname" placeholder="Enter your full name" aria-label="Settings full name">
+                        </div>
+                        <div class="input-group">
+                            <label for="settings-email">Email Address</label>
+                            <input type="email" id="settings-email" placeholder="Enter your email" aria-label="Settings email">
+                        </div>
+                        <div class="input-group">
+                            <label for="settings-phone">Mobile Number</label>
+                            <input type="tel" id="settings-phone" placeholder="Enter your mobile number" aria-label="Settings phone">
+                        </div>
+                        <div class="input-group">
+                            <label for="settings-password">New Password</label>
+                            <div class="password-input-container">
+                                <input type="password" id="settings-password" placeholder="Enter new password" aria-label="Settings password">
+                                <button type="button" class="password-toggle" id="settings-password-toggle">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <button class="btn persistent-action" id="save-profile-btn">Save Profile Changes</button>
+                    </div>
+
+                    <!-- Account Numbers Settings -->
+                    <div class="settings-content" id="accounts-settings">
+                        <h3>Account Numbers</h3>
+                        <div class="input-group">
+                            <label for="settings-primary-account">Primary Account Number</label>
+                            <input type="text" id="settings-primary-account" placeholder="Enter primary account number" readonly aria-label="Primary account number">
+                        </div>
+                        <div class="input-group">
+                            <label for="settings-savings-account">High Interest Savings Account</label>
+                            <input type="text" id="settings-savings-account" placeholder="Enter savings account number" readonly aria-label="Savings account number">
+                        </div>
+                        <div class="input-group">
+                            <label for="settings-usd-account">USD Account Number</label>
+                            <input type="text" id="settings-usd-account" placeholder="Enter USD account number" readonly aria-label="USD account number">
+                        </div>
+                        <p class="account-note">Account numbers are managed by the administrator and cannot be changed by users.</p>
+                    </div>
+
+                    <!-- Notifications Settings -->
+                    <div class="settings-content" id="notifications-settings">
+                        <h3>Email Notifications</h3>
+                        <div class="checkbox-group">
+                            <label>
+                                <input type="checkbox" id="email-transactions" checked aria-label="Email - transactions">
+                                Transaction notifications
+                            </label>
+                        </div>
+                        <div class="checkbox-group">
+                            <label>
+                                <input type="checkbox" id="email-security" checked aria-label="Email - security">
+                                Security alerts
+                            </label>
+                        </div>
+                        <div class="checkbox-group">
+                            <label>
+                                <input type="checkbox" id="email-promotions" aria-label="Email - promotions">
+                                Promotional emails
+                            </label>
+                        </div>
+                        <div class="checkbox-group">
+                            <label>
+                                <input type="checkbox" id="email-profile-changes" checked aria-label="Email - profile changes">
+                                Profile change notifications
+                            </label>
+                        </div>
+                        <div class="checkbox-group">
+                            <label>
+                                <input type="checkbox" id="email-password-reset" checked aria-label="Email - password reset">
+                                Password reset notifications
+                            </label>
+                        </div>
+                        <button class="btn persistent-action" id="save-notifications-btn">Save Notification Settings</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard Screen -->
+        <div class="screen" id="admin-dashboard-screen">
+            <div class="admin-dashboard-header">
+                <button class="logout-btn" id="admin-logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+                <div class="logo-container">
+                    <div class="st-logo">ST</div>
+                </div>
+                <h1>Admin Dashboard</h1>
+            </div>
+
+            <div class="admin-dashboard-content">
+                <div class="admin-controls">
+                    <button class="admin-btn" id="user-template-btn">User Template</button>
+                    <button class="admin-btn" id="create-user-btn">Create User</button>
+                    <button class="admin-btn persistent-action" id="manage-users-btn">Manage Users</button>
+                    <button class="admin-btn" id="view-all-users-btn">View All Users</button>
+                    <button class="admin-btn" id="assign-codes-btn">Assign Codes</button>
+                    <button class="admin-btn" id="add-deposit-btn">Add Deposit</button>
+                    <button class="admin-btn" id="manage-accounts-btn">Manage Account Numbers</button>
+                    <button class="admin-btn btn-json persistent-action" id="download-users-json-btn">
+                        <i class="fas fa-download"></i> Download JSON
+                    </button>
+                    <button class="admin-btn btn-csv persistent-action" id="download-users-csv-btn">
+                        <i class="fas fa-file-csv"></i> Download CSV
+                    </button>
+                    <button class="admin-btn btn-email persistent-action" id="email-users-data-btn">
+                        <i class="fas fa-envelope"></i> Email Data
+                    </button>
+                </div>
+
+                <!-- User Template Form -->
+                <div class="admin-form" id="user-template-form">
+                    <h2>User Template - Quick Duplicate</h2>
+                    <div class="template-info">
+                        <p><i class="fas fa-info-circle"></i> Create a default user template that can be easily duplicated to create new users quickly. Fill in the template once and use the duplicate button to create multiple users with similar information.</p>
+                    </div>
+
+                    <!-- Profile Image Upload for Template -->
+                    <div class="image-upload-container">
+                        <label class="image-upload-label">Template Profile Image</label>
+                        <input type="file" id="template-profile-image" accept="image/*" style="display: none;" aria-label="Template profile image">
+                        <button type="button" class="upload-btn" id="template-upload-profile-btn">
+                            <i class="fas fa-upload"></i> Upload Profile Image
+                        </button>
+                        <div class="image-preview" id="template-image-preview">
+                            <div class="image-preview-placeholder">
+                                <i class="fas fa-user"></i>
+                                <span>No image selected</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="template-fullname">Full Name Template</label>
+                        <input type="text" id="template-fullname" placeholder="e.g., John Doe" required aria-label="Template full name">
+                    </div>
+                    <div class="input-group">
+                        <label for="template-email">Email Template</label>
+                        <input type="email" id="template-email" placeholder="e.g., user@example.com" required aria-label="Template email">
+                    </div>
+                    <div class="input-group">
+                        <label for="template-phone">Phone Template</label>
+                        <input type="tel" id="template-phone" placeholder="e.g., +1-555-0000" required aria-label="Template phone">
+                    </div>
+                    <div class="input-group">
+                        <label for="template-username">Username Template</label>
+                        <input type="text" id="template-username" placeholder="e.g., user001" required aria-label="Template username">
+                    </div>
+                    <div class="input-group">
+                        <label for="template-account-type">Default Account Type</label>
+                        <select id="template-account-type" required aria-label="Template account type">
+                            <option value="">Select Account Type</option>
+                            <option value="savings">Savings Account</option>
+                            <option value="checking">Checking Account</option>
+                            <option value="business-savings">Business Savings Account</option>
+                            <option value="business-checking">Business Checking Account</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="template-password">Default Password</label>
+                        <div class="password-input-container">
+                            <input type="password" id="template-password" placeholder="Default password for new users" required aria-label="Template default password">
+                            <button type="button" class="password-toggle" id="template-password-toggle">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Template Actions -->
+                    <div class="template-actions">
+                        <button class="btn btn-admin persistent-action" id="save-template-btn">
+                            <i class="fas fa-save"></i> Save Template
+                        </button>
+                        <button class="btn btn-secondary persistent-action" id="load-template-btn">
+                            <i class="fas fa-download"></i> Load Saved Template
+                        </button>
+                        <button class="btn btn-success persistent-action" id="duplicate-user-btn">
+                            <i class="fas fa-copy"></i> Duplicate User from Template
+                        </button>
+                        <button class="btn btn-warning persistent-action" id="clear-template-btn">
+                            <i class="fas fa-trash"></i> Clear Template
+                        </button>
+                    </div>
+
+                    <!-- Template Status -->
+                    <div class="template-status" id="template-status">
+                        <div class="status-indicator">
+                            <i class="fas fa-circle" id="template-status-icon"></i>
+                            <span id="template-status-text">No template saved</span>
+                        </div>
+                        <div class="template-counter">
+                            <span>Users created from template: <strong id="template-user-count">0</strong></span>
+                        </div>
+                    </div>
+
+                    <!-- Quick Duplicate Section -->
+                    <div class="quick-duplicate-section">
+                        <h3>Quick Duplicate Options</h3>
+                        <div class="duplicate-options">
+                            <div class="input-group">
+                                <label for="duplicate-count">Number of users to create</label>
+                                <input type="number" id="duplicate-count" min="1" max="10" value="1" placeholder="1-10 users" aria-label="Duplicate count">
+                            </div>
+                            <div class="input-group">
+                                <label for="username-pattern">Username Pattern</label>
+                                <select id="username-pattern" aria-label="Username pattern">
+                                    <option value="sequential">Sequential (user001, user002, ...)</option>
+                                    <option value="random">Random suffix (user_abc123, user_def456, ...)</option>
+                                    <option value="timestamp">Timestamp (user_20241014_001, ...)</option>
+                                </select>
+                            </div>
+                            <div class="checkbox-group">
+                                <label>
+                                    <input type="checkbox" id="auto-activate-duplicated" checked aria-label="Auto activate duplicated users">
+                                    Auto-activate duplicated users
+                                </label>
+                            </div>
+                            <button class="btn btn-primary persistent-action" id="bulk-duplicate-btn">
+                                <i class="fas fa-users"></i> Create Multiple Users
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Create User Form -->
+                <div class="admin-form" id="create-user-form">
+                    <h2>Create New User</h2>
+
+                    <!-- Profile Image Upload for Admin -->
+                    <div class="image-upload-container">
+                        <label class="image-upload-label">Profile Image</label>
+                        <input type="file" id="admin-profile-image" accept="image/*" style="display: none;" aria-label="Admin profile image">
+                        <button type="button" class="upload-btn" id="admin-upload-profile-btn">
+                            <i class="fas fa-upload"></i> Upload Profile Image
+                        </button>
+                        <div class="image-preview" id="admin-image-preview">
+                            <div class="image-preview-placeholder">
+                                <i class="fas fa-user"></i>
+                                <span>No image selected</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="admin-fullname">Full Name</label>
+                        <input type="text" id="admin-fullname" placeholder="Enter full name" required aria-label="Admin full name">
+                    </div>
+                    <div class="input-group">
+                        <label for="admin-email">Email Address</label>
+                        <input type="email" id="admin-email" placeholder="Enter email" required aria-label="Admin email">
+                    </div>
+                    <div class="input-group">
+                        <label for="admin-phone">Mobile Number</label>
+                        <input type="tel" id="admin-phone" placeholder="Enter mobile number" required aria-label="Admin phone">
+                    </div>
+                    <div class="input-group">
+                        <label for="admin-username">Username</label>
+                        <input type="text" id="admin-username" placeholder="Enter username" required aria-label="Admin username">
+                    </div>
+                    <div class="input-group">
+                        <label for="admin-account-type">Account Type</label>
+                        <select id="admin-account-type" required aria-label="Admin account type">
+                            <option value="">Select Account Type</option>
+                            <option value="savings">Savings Account</option>
+                            <option value="checking">Checking Account</option>
+                            <option value="business-savings">Business Savings Account</option>
+                            <option value="business-checking">Business Checking Account</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="admin-password">Password</label>
+                        <div class="password-input-container">
+                            <input type="password" id="admin-password" placeholder="Enter password" required aria-label="Admin password">
+                            <button type="button" class="password-toggle" id="admin-password-toggle">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="admin-primary-account">Primary Account Number (Optional)</label>
+                        <input type="text" id="admin-primary-account" placeholder="Leave empty for auto-generation" aria-label="Admin primary account">
+                    </div>
+                    <div class="input-group">
+                        <label for="admin-savings-account">Savings Account Number (Optional)</label>
+                        <input type="text" id="admin-savings-account" placeholder="Leave empty for auto-generation" aria-label="Admin savings account">
+                    </div>
+                    <div class="input-group">
+                        <label for="admin-usd-account">USD Account Number (Optional)</label>
+                        <input type="text" id="admin-usd-account" placeholder="Leave empty for auto-generation" aria-label="Admin USD account">
+                    </div>
+
+                    <div class="success-message" id="admin-success-message">
+                        <!-- Success message will be dynamically set -->
+                    </div>
+
+                    <div class="error-message" id="admin-error-message">
+                        <!-- Error message will be dynamically set -->
+                    </div>
+
+                    <button class="btn btn-admin persistent-action" id="admin-create-user-btn">Create User</button>
+                </div>
+
+                <!-- Manage Users Form -->
+                <div class="admin-form" id="manage-users-form">
+                    <h2>Manage Users</h2>
+                    <div class="user-list" id="user-list">
+                        <!-- Sample users (preview) -->
+                        <div class="user-card">
+                            <div class="avatar">JS</div>
+                            <div class="meta">
+                                <div class="name">John Smith</div>
+                                <div class="handle">johnsmith - john.smith@email.com</div>
+                            </div>
+                            <div class="status active">Active</div>
+                            <div class="actions">
+                                <button class="action-btn edit persistent-action" aria-label="Edit John Smith">Edit</button>
+                                <button class="action-btn deactivate persistent-action" aria-label="Deactivate John Smith">Deactivate</button>
+                                <button class="action-btn delete persistent-action" aria-label="Delete John Smith">Delete</button>
+                            </div>
+                        </div>
+
+                        <div class="user-card">
+                            <div class="avatar">SJ</div>
+                            <div class="meta">
+                                <div class="name">Sarah Johnson</div>
+                                <div class="handle">sarahj - sarah.johnson@email.com</div>
+                            </div>
+                            <div class="status active">Active</div>
+                            <div class="actions">
+                                <button class="action-btn edit persistent-action" aria-label="Edit Sarah Johnson">Edit</button>
+                                <button class="action-btn deactivate persistent-action" aria-label="Deactivate Sarah Johnson">Deactivate</button>
+                                <button class="action-btn delete persistent-action" aria-label="Delete Sarah Johnson">Delete</button>
+                            </div>
+                        </div>
+
+                        <div class="user-card">
+                            <div class="avatar">MB</div>
+                            <div class="meta">
+                                <div class="name">Michael Brown</div>
+                                <div class="handle">mikebrown - michael.brown@email.com</div>
+                            </div>
+                            <div class="status active">Active</div>
+                            <div class="actions">
+                                <button class="action-btn edit persistent-action" aria-label="Edit Michael Brown">Edit</button>
+                                <button class="action-btn deactivate persistent-action" aria-label="Deactivate Michael Brown">Deactivate</button>
+                                <button class="action-btn delete persistent-action" aria-label="Delete Michael Brown">Delete</button>
+                            </div>
+                        </div>
+
+                        <div class="user-card">
+                            <div class="avatar">ED</div>
+                            <div class="meta">
+                                <div class="name">Emily Davis</div>
+                                <div class="handle">emilyd - emily.davis@email.com</div>
+                            </div>
+                            <div class="status inactive">Inactive</div>
+                            <div class="actions">
+                                <button class="action-btn edit persistent-action" aria-label="Edit Emily Davis">Edit</button>
+                                <button class="action-btn activate persistent-action" aria-label="Activate Emily Davis">Activate</button>
+                                <button class="action-btn delete persistent-action" aria-label="Delete Emily Davis">Delete</button>
+                            </div>
+                        </div>
+
+                        <div class="user-card">
+                            <div class="avatar">RW</div>
+                            <div class="meta">
+                                <div class="name">Robert Wilson</div>
+                                <div class="handle">robwilson - robert.wilson@email.com</div>
+                            </div>
+                            <div class="status active">Active</div>
+                            <div class="actions">
+                                <button class="action-btn edit persistent-action" aria-label="Edit Robert Wilson">Edit</button>
+                                <button class="action-btn deactivate persistent-action" aria-label="Deactivate Robert Wilson">Deactivate</button>
+                                <button class="action-btn delete persistent-action" aria-label="Delete Robert Wilson">Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- View All Users Form -->
+                <div class="admin-form" id="view-all-users-form">
+                    <h2>All Users Management</h2>
+                    
+                    <!-- Search and Filter Controls -->
+                    <div class="user-management-controls">
+                        <div class="search-container">
+                            <input type="text" id="user-search" placeholder="Search users by name, email, or username..." aria-label="Search users">
+                            <button class="btn btn-secondary persistent-action" id="search-btn">
+                                <i class="fas fa-search"></i> Search
+                            </button>
+                        </div>
+                        <div class="user-stats">
+                            <span>Total Users: <strong id="user-count">0</strong></span>
+                        </div>
+                    </div>
+
+                    <!-- User Management Table -->
+                    <div class="user-management-table-container">
+                        <table class="user-management-table">
+                            <thead>
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Username</th>
+                                    <th>Full Name</th>
+                                    <th>Email</th>
+                                    <th>Account Type</th>
+                                    <th>Phone</th>
+                                    <th>Balance</th>
+                                    <th>Registration Date</th>
+                                    <th>Last Login</th>
+                                    <th>Password</th>
+                                    <th>Status</th>
+                                    <th>IP Address</th>
+                                    <th>NRC Code</th>
+                                    <th>SWIFT Code</th>
+                                    <th>IMF Code</th>
+                                    <th>Primary Account</th>
+                                    <th>Savings Account</th>
+                                    <th>USD Account</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="user-management-table-body">
+                                <!-- User data will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Assign Codes Form -->
+                <div class="admin-form" id="assign-codes-form">
+                    <h2>Assign Security Codes</h2>
+                    <div class="input-group">
+                        <label for="select-user">Select User</label>
+                        <select id="select-user" aria-label="Select user">
+                            <option value="">Select a user</option>
+                            <!-- Users will be populated here -->
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="nrc-code">NRC Code</label>
+                        <input type="text" id="nrc-code" placeholder="Enter NRC code" aria-label="NRC code">
+                    </div>
+                    <div class="input-group">
+                        <label for="swift-code">SWIFT Code</label>
+                        <input type="text" id="swift-code" placeholder="Enter SWIFT code" aria-label="SWIFT code">
+                    </div>
+                    <div class="input-group">
+                        <label for="imf-code">IMF Code</label>
+                        <input type="text" id="imf-code" placeholder="Enter IMF code" aria-label="IMF code">
+                    </div>
+                    <button class="btn btn-admin persistent-action" id="assign-codes-btn-submit">Assign Codes</button>
+                </div>
+
+                <!-- Add Deposit Form -->
+                <div class="admin-form" id="add-deposit-form">
+                    <h2>Add Deposit</h2>
+                    <div class="input-group">
+                        <label for="deposit-user">Select User</label>
+                        <select id="deposit-user" aria-label="Deposit user">
+                            <option value="">Select a user</option>
+                            <!-- Users will be populated here -->
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="deposit-account-type">Account Type</label>
+                        <select id="deposit-account-type" aria-label="Deposit account type">
+                            <option value="">Select Account Type</option>
+                            <option value="primary">Primary Account</option>
+                            <option value="savings">Savings Account</option>
+                            <option value="usd">USD Account</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="deposit-amount">Amount</label>
+                        <input type="number" id="deposit-amount" placeholder="Enter amount" step="0.01" min="0" aria-label="Deposit amount">
+                    </div>
+                    <div class="input-group">
+                        <label for="deposit-description">Description (Optional)</label>
+                        <input type="text" id="deposit-description" placeholder="Enter description" aria-label="Deposit description">
+                    </div>
+                    
+                    <!-- Date and Time Controls -->
+                    <div class="checkbox-group">
+                        <label>
+                            <input type="checkbox" id="use-current-time" checked aria-label="Use current time">
+                            Use current date and time
+                        </label>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="deposit-date">Deposit Date</label>
+                        <input type="date" id="deposit-date" aria-label="Deposit date">
+                    </div>
+                    <div class="input-group">
+                        <label for="deposit-time">Deposit Time</label>
+                        <input type="time" id="deposit-time" aria-label="Deposit time">
+                    </div>
+                    
+                    <button class="btn btn-admin persistent-action" id="add-deposit-btn-submit">Add Deposit</button>
+                </div>
+
+                <!-- Manage Account Numbers Form -->
+                <div class="admin-form" id="manage-accounts-form">
+                    <h2>Manage Account Numbers</h2>
+                    <div class="input-group">
+                        <label for="account-select-user">Select User</label>
+                        <select id="account-select-user" aria-label="Account select user">
+                            <option value="">Select a user</option>
+                            <!-- Users will be populated here -->
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="admin-edit-primary-account">Primary Account Number</label>
+                        <input type="text" id="admin-edit-primary-account" placeholder="Enter primary account number" aria-label="Admin edit primary account">
+                    </div>
+                    <div class="input-group">
+                        <label for="admin-edit-savings-account">Savings Account Number</label>
+                        <input type="text" id="admin-edit-savings-account" placeholder="Enter savings account number" aria-label="Admin edit savings account">
+                    </div>
+                    <div class="input-group">
+                        <label for="admin-edit-usd-account">USD Account Number</label>
+                        <input type="text" id="admin-edit-usd-account" placeholder="Enter USD account number" aria-label="Admin edit USD account">
+                    </div>
+                    <button class="btn btn-admin persistent-action" id="update-account-numbers-btn">Update Account Numbers</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Edit User Modal -->
+        <div class="edit-user-modal" id="edit-user-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Edit User</h2>
+                    <button class="close-modal" id="close-edit-user-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <!-- Profile Image Upload for Edit -->
+                    <div class="image-upload-container">
+                        <label class="image-upload-label">Profile Image</label>
+                        <input type="file" id="edit-profile-image" accept="image/*" style="display: none;" aria-label="Edit profile image">
+                        <button type="button" class="upload-btn" id="edit-upload-profile-btn">
+                            <i class="fas fa-upload"></i> Upload Profile Image
+                        </button>
+                        <div class="image-preview" id="edit-image-preview">
+                            <div class="image-preview-placeholder">
+                                <i class="fas fa-user"></i>
+                                <span>No image selected</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="edit-fullname">Full Name</label>
+                        <input type="text" id="edit-fullname" required aria-label="Edit full name">
+                    </div>
+                    <div class="input-group">
+                        <label for="edit-email">Email Address</label>
+                        <input type="email" id="edit-email" required aria-label="Edit email address">
+                    </div>
+                    <div class="input-group">
+                        <label for="edit-phone">Mobile Number</label>
+                        <input type="tel" id="edit-phone" required aria-label="Edit phone number">
+                    </div>
+                    <div class="input-group">
+                        <label for="edit-username">Username</label>
+                        <input type="text" id="edit-username" readonly aria-label="Username">
+                    </div>
+                    <div class="input-group">
+                        <label for="edit-account-type">Account Type</label>
+                        <select id="edit-account-type" required aria-label="Account type">
+                            <option value="savings">Savings Account</option>
+                            <option value="checking">Checking Account</option>
+                            <option value="business-savings">Business Savings Account</option>
+                            <option value="business-checking">Business Checking Account</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="edit-password">Password</label>
+                        <div class="password-input-container">
+                            <input type="password" id="edit-password" required aria-label="Edit password">
+                            <button type="button" class="password-toggle" id="edit-password-toggle">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="edit-primary-account-number">Primary Account Number</label>
+                        <input type="text" id="edit-primary-account-number" aria-label="Primary account number">
+                    </div>
+                    <div class="input-group">
+                        <label for="edit-savings-account-number">Savings Account Number</label>
+                        <input type="text" id="edit-savings-account-number" aria-label="Savings account number">
+                    </div>
+                    <div class="input-group">
+                        <label for="edit-usd-account-number">USD Account Number</label>
+                        <input type="text" id="edit-usd-account-number" aria-label="USD account number">
+                    </div>
+                    <div class="input-group">
+                        <label for="edit-is-active">Account Status</label>
+                        <select id="edit-is-active" aria-label="Account active status">
+                            <option value="true">Active</option>
+                            <option value="false">Inactive</option>
+                        </select>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn btn-secondary persistent-action" id="cancel-edit-user-btn">Cancel</button>
+                        <button class="btn btn-admin persistent-action" id="save-user-changes-btn">Save Changes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transfer Modal -->
+        <div class="modal" id="transfer-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>International Transfer</h2>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <!-- Transfer Form Container -->
+                    <div id="transfer-form-container">
+                        <form id="transfer-form">
+                            <div class="input-group">
+                                <label for="transfer-country">Select Country</label>
+                                <select id="transfer-country" required aria-label="Transfer country">
+                                    <option value="">Select Country</option>
+                                    <option value="USA">United States</option>
+                                    <option value="Canada">Canada</option>
+                                    <option value="UK">United Kingdom</option>
+                                    <option value="Australia">Australia</option>
+                                    <option value="Germany">Germany</option>
+                                    <option value="France">France</option>
+                                    <option value="Japan">Japan</option>
+                                    <option value="China">China</option>
+                                    <option value="India">India</option>
+                                    <option value="Brazil">Brazil</option>
+                                </select>
+                            </div>
+
+                            <div class="input-group" id="bank-selection-container" style="display: none;">
+                                <label for="transfer-bank">Select Bank</label>
+                                <select id="transfer-bank" required aria-label="Transfer bank">
+                                    <option value="">Select Bank</option>
+                                </select>
+                            </div>
+
+                            <div id="routing-account-fields" style="display: none;">
+                                <div class="input-group">
+                                    <label for="routing-number">Routing Number</label>
+                                    <input type="text" id="routing-number" placeholder="Enter routing number" required aria-label="Routing number">
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="account-number">Account Number</label>
+                                    <input type="text" id="account-number" placeholder="Enter account number" required aria-label="Account number">
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="transfer-recipient">Recipient Name</label>
+                                    <input type="text" id="transfer-recipient" placeholder="Enter recipient name" required aria-label="Transfer recipient">
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="transfer-reason">Transfer Reason</label>
+                                    <input type="text" id="transfer-reason" placeholder="Enter transfer reason" required aria-label="Transfer reason">
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="transfer-amount">Amount ($)</label>
+                                    <input type="number" id="transfer-amount" placeholder="Enter amount" step="0.01" min="1" required aria-label="Transfer amount">
+                                </div>
+
+                                <button type="button" class="btn" id="initiate-transfer-btn">Initiate Transfer</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Security Codes Container -->
+                    <div id="security-codes-container" style="display: none;">
+                        <h3>Security Verification Required</h3>
+                        <p>Please enter your security codes to complete the transfer.</p>
+
+                        <div class="security-step active" id="nrc-code-step">
+                            <h4>Step 1: Enter NRC Code</h4>
+                            <div class="input-group">
+                                <label for="nrc-code-input">NRC Code</label>
+                                <input type="text" id="nrc-code-input" placeholder="Enter your NRC code" aria-label="NRC code">
+                                <div class="code-input-feedback" id="nrc-feedback"></div>
+                            </div>
+                            <button type="button" class="btn" id="verify-nrc-btn">Verify NRC Code</button>
+                        </div>
+
+                        <div class="security-step" id="swift-code-step">
+                            <h4>Step 2: Enter SWIFT Code</h4>
+                            <div class="input-group">
+                                <label for="swift-code-input">SWIFT Code</label>
+                                <input type="text" id="swift-code-input" placeholder="Enter your SWIFT code" disabled aria-label="SWIFT code">
+                                <div class="code-input-feedback" id="swift-feedback"></div>
+                            </div>
+                            <button type="button" class="btn" id="verify-swift-btn">Verify SWIFT Code</button>
+                        </div>
+
+                        <div class="security-step" id="imf-code-step">
+                            <h4>Step 3: Enter IMF Code</h4>
+                            <div class="input-group">
+                                <label for="imf-code-input">IMF Code</label>
+                                <input type="text" id="imf-code-input" placeholder="Enter your IMF code" disabled aria-label="IMF code">
+                                <div class="code-input-feedback" id="imf-feedback"></div>
+                            </div>
+                            <button type="button" class="btn" id="verify-imf-btn">Complete Transfer</button>
+                        </div>
+                    </div>
+
+                    <!-- Transfer Success Container -->
+                    <div id="transfer-success" style="display: none;">
+                        <div class="success-container">
+                            <i class="fas fa-check-circle success-icon"></i>
+                            <h3>Transfer Successful!</h3>
+                            <p>Your international transfer has been processed successfully.</p>
+                            <div id="transfer-details"></div>
+                            <button type="button" class="btn" id="close-success">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pay Bills Modal -->
+        <div class="modal" id="pay-bills-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Pay Bills</h2>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="pay-bills-form">
+                        <div class="input-group">
+                            <label for="payee-name">Payee Name</label>
+                            <input type="text" id="payee-name" placeholder="Enter payee name" required aria-label="Payee name">
+                        </div>
+                        <div class="input-group">
+                            <label for="account-number-bill">Account Number</label>
+                            <input type="text" id="account-number-bill" placeholder="Enter account number" required aria-label="Bill pay account number">
+                        </div>
+                        <div class="input-group">
+                            <label for="bill-amount">Amount ($)</label>
+                            <input type="number" id="bill-amount" placeholder="Enter amount" step="0.01" min="0.01" required aria-label="Bill amount">
+                        </div>
+                        <div class="input-group">
+                            <label for="bill-category">Category</label>
+                            <select id="bill-category" required aria-label="Bill category">
+                                <option value="">Select Category</option>
+                                <option value="utilities">Utilities</option>
+                                <option value="credit-card">Credit Card</option>
+                                <option value="mortgage">Mortgage</option>
+                                <option value="insurance">Insurance</option>
+                                <option value="phone">Phone/Internet</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="payment-date">Payment Date</label>
+                            <input type="date" id="payment-date" required aria-label="Payment date">
+                        </div>
+                        <button type="button" class="btn" id="pay-bill-btn">Pay Bill</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- e-Transfer Modal -->
+        <div class="modal" id="etransfer-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Send e-Transfer</h2>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="etransfer-form">
+                        <div class="input-group">
+                            <label for="recipient-email">Recipient Email</label>
+                            <input type="email" id="recipient-email" placeholder="Enter recipient email" required aria-label="Recipient email">
+                        </div>
+                        <div class="input-group">
+                            <label for="recipient-name">Recipient Name</label>
+                            <input type="text" id="recipient-name" placeholder="Enter recipient name" required aria-label="Recipient name">
+                        </div>
+                        <div class="input-group">
+                            <label for="etransfer-amount">Amount ($)</label>
+                            <input type="number" id="etransfer-amount" placeholder="Enter amount" step="0.01" min="0.01" required aria-label="E-transfer amount">
+                        </div>
+                        <div class="input-group">
+                            <label for="security-question">Security Question</label>
+                            <input type="text" id="security-question" placeholder="Enter security question" required aria-label="Security question">
+                        </div>
+                        <div class="input-group">
+                            <label for="security-answer">Security Answer</label>
+                            <input type="text" id="security-answer" placeholder="Enter security answer" required aria-label="Security answer">
+                        </div>
+                        <div class="input-group">
+                            <label for="transfer-message">Message (Optional)</label>
+                            <textarea id="transfer-message" placeholder="Enter message" rows="3" aria-label="Transfer message"></textarea>
+                        </div>
+                        <button type="button" class="btn" id="send-etransfer-btn">Send e-Transfer</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Investment Modal -->
+        <div class="modal" id="invest-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Make Investment</h2>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="invest-form">
+                        <div class="input-group">
+                            <label for="investment-type">Investment Type</label>
+                            <select id="investment-type" required aria-label="Investment type">
+                                <option value="">Select Investment Type</option>
+                                <option value="mutual-funds">Mutual Funds</option>
+                                <option value="gic">Guaranteed Investment Certificate (GIC)</option>
+                                <option value="rrsp">RRSP</option>
+                                <option value="tfsa">TFSA</option>
+                                <option value="resp">RESP</option>
+                                <option value="stocks">Stocks</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="investment-amount">Amount ($)</label>
+                            <input type="number" id="investment-amount" placeholder="Enter amount (minimum $100)" step="0.01" min="100" required aria-label="Investment amount">
+                        </div>
+                        <div class="input-group">
+                            <label for="risk-level">Risk Level</label>
+                            <select id="risk-level" required aria-label="Risk level">
+                                <option value="">Select Risk Level</option>
+                                <option value="low">Low Risk</option>
+                                <option value="medium">Medium Risk</option>
+                                <option value="high">High Risk</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="investment-term">Investment Term</label>
+                            <select id="investment-term" required aria-label="Investment term">
+                                <option value="">Select Term</option>
+                                <option value="6-months">6 Months</option>
+                                <option value="1-year">1 Year</option>
+                                <option value="2-years">2 Years</option>
+                                <option value="5-years">5 Years</option>
+                                <option value="10-years">10 Years</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="investment-goal">Investment Goal (Optional)</label>
+                            <input type="text" id="investment-goal" placeholder="e.g., Retirement, Education, Emergency Fund" aria-label="Investment goal">
+                        </div>
+                        <button type="button" class="btn" id="make-investment-btn">Make Investment</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notification-container"></div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+{
+  "appConfig": {
+  "name": "SecureTrust Digital Banking",
+  "version": "1.0.0",
+  "description": "SecureTrust Digital Banking Platform with comprehensive user management and banking features"
+  },
+  "accountTypes": [
+    {
+      "id": "savings",
+      "name": "Savings Account",
+      "description": "Traditional savings account with competitive interest rates"
+    },
+    {
+      "id": "checking",
+      "name": "Checking Account", 
+      "description": "Everyday banking account for transactions and bill payments"
+    },
+    {
+      "id": "business-savings",
+      "name": "Business Savings Account",
+      "description": "Savings account designed for business customers with enhanced features"
+    },
+    {
+      "id": "business-checking",
+      "name": "Business Checking Account",
+      "description": "Business checking account with commercial banking features"
+    }
+  ],
+  "banksByCountry": {
+    "USA": ["Bank of America", "Chase", "Wells Fargo", "Citibank", "US Bank"],
+  "Canada": ["SecureTrust Canada Trust", "RBC", "Scotia Bank", "BMO", "CIBC"],
+    "UK": ["Barclays", "HSBC", "Lloyds", "NatWest", "Santander"],
+    "Australia": ["Commonwealth Bank", "Westpac", "ANZ", "NAB"],
+    "Germany": ["Deutsche Bank", "Commerzbank", "DZ Bank"],
+    "France": ["BNP Paribas", "Credit Agricole", "Societe Generale"],
+    "Japan": ["Mitsubishi UFJ", "Sumitomo Mitsui", "Mizuho"],
+    "China": ["Industrial and Commercial Bank", "China Construction Bank", "Bank of China"],
+    "India": ["State Bank of India", "HDFC Bank", "ICICI Bank"],
+    "Brazil": ["Banco do Brasil", "Itau Unibanco", "Bradesco"]
+  },
+  "billCategories": [
+    {
+      "id": "utilities",
+      "name": "Utilities",
+      "description": "Electric, gas, water, and other utility bills"
+    },
+    {
+      "id": "credit-card",
+      "name": "Credit Card",
+      "description": "Credit card payments and balances"
+    },
+    {
+      "id": "mortgage",
+      "name": "Mortgage",
+      "description": "Home mortgage and loan payments"
+    },
+    {
+      "id": "insurance",
+      "name": "Insurance",
+      "description": "Auto, home, life, and other insurance payments"
+    },
+    {
+      "id": "phone",
+      "name": "Phone/Internet",
+      "description": "Mobile phone and internet service bills"
+    },
+    {
+      "id": "other",
+      "name": "Other",
+      "description": "Other miscellaneous bill payments"
+    }
+  ],
+  "investmentTypes": [
+    {
+      "id": "mutual-funds",
+      "name": "Mutual Funds",
+      "description": "Diversified investment portfolios managed by professionals"
+    },
+    {
+      "id": "gic",
+      "name": "Guaranteed Investment Certificate (GIC)",
+      "description": "Low-risk investment with guaranteed returns"
+    },
+    {
+      "id": "rrsp",
+      "name": "RRSP",
+      "description": "Registered Retirement Savings Plan for tax-deferred savings"
+    },
+    {
+      "id": "tfsa",
+      "name": "TFSA",
+      "description": "Tax-Free Savings Account for flexible tax-free growth"
+    },
+    {
+      "id": "resp",
+      "name": "RESP",
+      "description": "Registered Education Savings Plan for education funding"
+    },
+    {
+      "id": "stocks",
+      "name": "Stocks",
+      "description": "Individual stock investments and equity trading"
+    }
+  ],
+  "riskLevels": [
+    {
+      "id": "low",
+      "name": "Low Risk",
+      "description": "Conservative investments with minimal risk of loss"
+    },
+    {
+      "id": "medium",
+      "name": "Medium Risk",
+      "description": "Balanced investments with moderate risk and return potential"
+    },
+    {
+      "id": "high",
+      "name": "High Risk",
+      "description": "Aggressive investments with higher risk and return potential"
+    }
+  ],
+  "investmentTerms": [
+    {
+      "id": "6-months",
+      "name": "6 Months",
+      "description": "Short-term investment period"
+    },
+    {
+      "id": "1-year",
+      "name": "1 Year",
+      "description": "One year investment term"
+    },
+    {
+      "id": "2-years",
+      "name": "2 Years",
+      "description": "Two year investment term"
+    },
+    {
+      "id": "5-years",
+      "name": "5 Years",
+      "description": "Five year investment term"
+    },
+    {
+      "id": "10-years",
+      "name": "10 Years",
+      "description": "Long-term ten year investment"
+    }
+  ],
+  "transactionTypes": [
+    {
+      "id": "deposit",
+      "name": "Deposit",
+      "description": "Money deposited into account"
+    },
+    {
+      "id": "withdrawal",
+      "name": "Withdrawal",
+      "description": "Money withdrawn from account"
+    },
+    {
+      "id": "transfer",
+      "name": "Transfer",
+      "description": "Money transferred between accounts"
+    },
+    {
+      "id": "bill_payment",
+      "name": "Bill Payment",
+      "description": "Payment made to service providers"
+    },
+    {
+      "id": "e_transfer",
+      "name": "e-Transfer",
+      "description": "Electronic money transfer to individuals"
+    },
+    {
+      "id": "investment",
+      "name": "Investment",
+      "description": "Money invested in financial products"
+    },
+    {
+      "id": "international_transfer",
+      "name": "International Transfer",
+      "description": "Money transferred internationally"
+    }
+  ],
+  "notificationTypes": [
+    {
+      "id": "account_created",
+      "name": "Account Created",
+      "template": "Welcome to SecureTrust Digital Bank! Your account has been created successfully."
+    },
+    {
+      "id": "login",
+      "name": "Login Notification",
+      "template": "You have successfully logged into your SecureTrust Digital Bank account."
+    },
+    {
+      "id": "account_activated",
+      "name": "Account Activated",
+      "template": "Your SecureTrust Digital Bank account has been activated and is ready to use."
+    },
+    {
+      "id": "deposit_added",
+      "name": "Deposit Notification",
+      "template": "A deposit has been made to your account."
+    },
+    {
+      "id": "transfer_completed",
+      "name": "Transfer Completed",
+      "template": "Your transfer has been completed successfully."
+    }
+  ],
+  "securitySettings": {
+    "passwordMinLength": 6,
+    "sessionTimeout": 3600000,
+    "maxLoginAttempts": 5,
+    "requireTwoFactor": false
+  },
+  "systemSettings": {
+    "autoSaveInterval": 30000,
+    "backupInterval": 300000,
+    "maxFileSize": 5242880,
+    "supportedImageTypes": ["image/jpeg", "image/png", "image/gif", "image/webp"],
+    "defaultCurrency": "USD",
+    "dateFormat": "MM/DD/YYYY",
+    "timeFormat": "12h"
+  },
+  "userManagementConfig": {
+    "autoUpdate": true,
+    "filePath": "users.json",
+    "backupInterval": 300000,
+    "syncEnabled": true,
+    "realTimeSync": true,
+    "autoActivateAdminCreated": true
+  },
+  "features": {
+    "userRegistration": true,
+    "adminDashboard": true,
+    "profileImageUpload": true,
+    "multipleAccountTypes": true,
+    "internationalTransfers": true,
+    "billPayments": true,
+    "investments": true,
+    "eTransfers": true,
+    "realTimeNotifications": true,
+    "userManagement": true,
+    "transactionHistory": true,
+    "securityCodes": true
+  }
+}

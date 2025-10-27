@@ -1,0 +1,58 @@
+{
+  "zone_id": "$YOUR_ZONE_ID",
+  "account_id": "$YOUR_ACCOUNT_ID",
+  "routes": [
+    {
+      "pattern": "/*",
+      "zone_name": "securetrustbank.com",
+      "cache": {
+        "browser": {
+          "ttl": 3600
+        },
+        "edge": {
+          "ttl": 86400
+        }
+      },
+      "security": {
+        "browser_check": true,
+        "challenge_ttl": 1800,
+        "email_obfuscation": true,
+        "opportunistic_encryption": true,
+        "security_level": "medium",
+        "ssl": "strict"
+      }
+    },
+    {
+      "pattern": "/api/*",
+      "cache": false,
+      "security": {
+        "browser_check": true,
+        "security_level": "high",
+        "ssl": "strict",
+        "waf": true
+      }
+    }
+  ],
+  "ssl": {
+    "always_use_https": true,
+    "min_tls_version": "1.2",
+    "tls_1_3": true
+  },
+  "firewall": {
+    "security_level": "medium",
+    "challenge_ttl": 2700,
+    "browser_check": true
+  },
+  "performance": {
+    "brotli": true,
+    "minify": {
+      "html": true,
+      "css": true,
+      "javascript": true
+    },
+    "rocket_loader": true,
+    "mobile_redirect": false,
+    "polish": "lossy",
+    "webp": true
+  }
+}
